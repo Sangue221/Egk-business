@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EGK - Dashboard</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f2f2f2;padding:16px}h1{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}} .box{background:#fff;padding:18px;border-radius:12px;text-align:center} .box b{font-size:26px;color:#e60000} table{width:100%;background:#fff;border-radius:12px;margin-top:14px;border-collapse:collapse} td,th{padding:10px;border-bottom:1px solid #eee;font-size:13px} button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer} #lock{max-width:400px;margin:80px auto;background:#fff;padding:24px;border-radius:14px;text-align:center} #lock input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px} #lock button{background:#e60000;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:900;cursor:pointer}</style>
+</head><body>
+
+<div id="lock">
+<h1>🔒 EGK - Dashboard Privé</h1><p>Propriétaire seulement</p>
+<input type="password" id="mdp" placeholder="Mot de passe">
+<button onclick="verifier()">ENTRER</button>
+<p id="erreur" style="color:red;margin-top:8px"></p>
+</div>
+
+<div id="contenu" style="display:none">
+<h1>⭐ EGK BUSINESS - Dashboard</h1><p>Malika Montagne | 77 750 92 11 - Toi seul, le propriétaire</p><br>
+<div class="grid">
+<div class="box"><p>💰 Chiffre d'affaires</p><b id="ca">0 F</b></div>
+<div class="box"><p>📦 Commandes</p><b id="nbCmd">0</b></div>
+<div class="box"><p>⏳ En attente</p><b id="attente">0</b></div>
+<div class="box"><p>✅ Livrées</p><b id="livrees">0</b></div>
+</div>
+<table><tr><th>Date</th><th>Produits</th><th>Total</th><th>Statut</th><th></th></tr><tbody id="liste"></tbody></table>
+<br><button onclick="location.href='index.html'">← Voir le site client</button>
+<button onclick="if(confirm('Effacer tout ?')){localStorage.removeItem('egk_commandes');location.reload()}">🗑️ Effacer</button>
+</div>
+
+<script>
+function verifier(){
+  let m = document.getElementById('mdp').value;
+  if(m === 'EGK2026'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('contenu').style.display='block';
+    afficher();
+  } else {
+    document.getElementById('erreur').innerText = '❌ Mot de passe incorrect';
+  }
+}
+function afficher(){
+  let cmds = JSON.parse(localStorage.getItem('egk_commandes') || '[]');
+  function fmt(p){return p.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");}
+  let ca = 0; cmds.forEach(c=>{ca+=c.total||0});
+  document.getElementById('ca').innerText = fmt(ca) + ' F';
+  document.getElementById('nbCmd').innerText = cmds.length;
+  document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='En attente').length;
+  document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
+  document.getElementById('liste').innerHTML = cmds.map((c,i)=>'<tr><td>'+c.date+'</td><td>'+c.produits+'</td><td>'+fmt(c.total)+' F</td><td>'+c.statut+'</td><td><button onclick="valider('+i+')">✅ Livrée</button></td></tr>').join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande pour le moment</td></tr>';
+  window.valider = function(i){let cmds2 = JSON.parse(localStorage.getItem('egk_commandes')||'[]'); cmds2[i].statut='Livrée'; localStorage.setItem('egk_commandes', JSON.stringify(cmds2)); location.reload();}
+}
+</script></body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGK BUSINESS COMPAGNIE - Seul la satisfaction qui compte</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;color:#111}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:#fff;text-align:center;padding:18px 10px 12px;position:relative}
+header .logo-img{width:160px;max-width:60%;display:block;margin:0 auto}
+header .logo-txt{font-size:32px;font-weight:900} header .logo-txt span{color:#e60000}
+.cart-btn{position:absolute;right:12px;top:14px;background:#111;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.banner{background:#111;color:#fff;padding:26px 16px;text-align:center;border-bottom:6px solid #e60000}
+.banner h1{font-size:28px} .banner h1 span{color:#e60000}
+#promo{font-size:20px;font-weight:900;background:#e60000;padding:10px 18px;border-radius:25px;display:inline-block;margin-top:10px;animation:clignote 1s infinite}
+@keyframes clignote{0%,100%{opacity:1}50%{opacity:.7}}
+.search-bar{display:flex;gap:8px;padding:12px;background:#fff;margin:12px;border-radius:14px}
+.search-bar input{flex:1;margin:0}
+.search-bar button{background:#e60000;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-weight:900;cursor:pointer}
+section{background:#fff;margin:12px;border-radius:14px;padding:18px}
+h2{font-size:19px;margin-bottom:12px;border-left:5px solid #e60000;padding-left:8px}
+.cat-btn{padding:9px 13px;border-radius:20px;border:0;background:#eee;cursor:pointer;font-size:13px}
+.cat-btn.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)} .banner h1{font-size:22px} #promo{font-size:16px}}
+.card{border:1px solid #eee;border-radius:12px;padding:10px;text-align:center;background:#fff;cursor:pointer;position:relative}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px;background:#f5f5f5;display:block}
+.card .emoji{font-size:50px}
+.card h3{font-size:14px;margin:8px 0 4px;min-height:36px} .card .price{color:#e60000;font-weight:900}
+.card button{background:#111;color:#fff;border:0;padding:9px;width:100%;border-radius:8px;margin-top:8px;font-weight:800;cursor:pointer}
+.card .voir{font-size:12px;color:#666;margin-top:6px}
+.badge{position:absolute;top:8px;left:8px;background:#e60000;color:#fff;font-size:11px;font-weight:900;padding:4px 8px;border-radius:12px}
+.stock{font-size:12px;font-weight:700;margin-top:4px} .stock.ok{color:green} .stock.faible{color:orange} .stock.rupture{color:#e60000}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.btn-red{background:#e60000;color:#fff;border:0;padding:14px;width:100%;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer}
+.btn-black{background:#000;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-weight:800;cursor:pointer}
+#panier{position:fixed;right:0;top:0;width:100%;max-width:420px;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.3);padding:18px;overflow-y:auto;display:none;z-index:99}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+@media(max-width:600px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:#fff3f3;padding:12px;border-radius:10px} .step b{font-size:22px;color:#e60000}
+.pay{display:flex;gap:8px;flex-wrap:wrap} .pay span{background:#000;color:#fff;padding:8px 10px;border-radius:20px;font-size:13px}
+footer{background:#000;color:#fff;padding:20px;text-align:center;font-size:14px}
+.whatsapp{position:fixed;left:14px;bottom:14px;background:#25D366;color:#fff;padding:14px;border-radius:50%;font-size:22px;text-decoration:none}
+#detail{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:200;overflow-y:auto;padding:16px}
+#detail .box-detail{background:#fff;max-width:600px;margin:20px auto;border-radius:16px;padding:18px;position:relative}
+#detail .close{position:absolute;right:12px;top:10px;background:#e60000;color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+#detail .grande-photo{width:100%;height:300px;object-fit:cover;border-radius:12px;background:#f5f5f5}
+#detail .mini-photos{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+#detail .mini-photos img{width:80px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #eee}
+#detail .mini-photos img.active{border-color:#e60000}
+#detail table{width:100%;border-collapse:collapse;margin:10px 0} #detail td{padding:8px;border-bottom:1px solid #eee;font-size:14px} #detail td:first-child{font-weight:700;width:40%}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<img src="logo.jpg" onerror="this.style.display='none'" class="logo-img" alt="EGK Logo">
+<div class="logo-txt">⭐ EGK <span>BUSINESS</span> COMPAGNIE</div><p>SEUL LA SATISFACTION QUI COMPTE</p><p>📍 Malika Montagne | 📞 77 750 92 11 / 70 747 53 16</p>
+<button class="cart-btn" onclick="openPanier()">🛒 Panier (<span id="nb">0</span>)</button>
+</header>
+<div class="banner"><h1>BIENVENUE CHEZ <span>EGK</span></h1><p>COMMANDEZ. ON VOUS APPELLE. ON VOUS LIVRE.</p><div id="promo">🔴 SUPER PROMO EGK - Livraison partout au Sénégal</div></div>
+<div class="search-bar"><input id="recherche" placeholder="🔍 Chercher un produit... ex: manette, tv stick, livre" oninput="rechercher()"><button onclick="rechercher()">Chercher</button></div>
+<section><h2>Catégories</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="cat-btn active" onclick="filtrer('tout',this)">⭐ Tous</button>
+<button class="cat-btn" onclick="filtrer('gaming',this)">🎮 Gaming</button>
+<button class="cat-btn" onclick="filtrer('tv',this)">📺 TV Streaming</button>
+<button class="cat-btn" onclick="filtrer('detecteur',this)">💰 Détecteur Faux Billets</button>
+<button class="cat-btn" onclick="filtrer('audio',this)">🎧 Audio</button>
+<button class="cat-btn" onclick="filtrer('maison',this)">🏠 Maison Confort</button>
+<button class="cat-btn" onclick="filtrer('sport',this)">💪 Sport Nutrition</button>
+<button class="cat-btn" onclick="filtrer('livres',this)">📚 Livres</button>
+</div></section>
+<section><h2>Produits Populaires</h2>
+<p style="font-size:13px;color:#666;margin-bottom:10px">👆 Touche un produit pour voir ses photos, description, utilité, fiche technique et stock.</p>
+<div class="grid" id="produits">
+<div class="card" data-cat="gaming" data-prix="0" data-stock="12" onclick="ouvrirDetail(this)" data-photos="https://www.orange.ro/maglp/playstation-controller-ps4/imagini/section1.jpg?v1,https://www.gameshome.com.sg/wp-content/uploads/2015/03/71FOe3k4-qL._SL1500_.jpg,https://m.media-amazon.com/images/I/51KaWGDQjRL._AC_UF1000,1000_QL80_.jpg" data-desc="Manette officielle Sony DualShock 4 V2, originale, noire. Vibration, pavé tactile, prise casque, batterie rechargeable." data-use="Pour jouer à la PS4 confortablement, avec une manette originale qui ne lâche pas en pleine partie." data-fiche="Marque|Sony|Modèle|DualShock 4 V2|Connexion|Sans fil Bluetooth + USB|Batterie|Rechargeable|Couleur|Noir">
+<span class="badge">PROMO</span><img src="https://www.orange.ro/maglp/playstation-controller-ps4/imagini/section1.jpg?v1" onerror="this.style.display='none'"><div class="emoji">🎮</div><h3>Manette PS4 DualShock 4 Noire</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Manette PS4')">Ajouter au panier</button></div>
+<div class="card" data-cat="gaming" data-prix="0" data-stock="8" onclick="ouvrirDetail(this)" data-photos="" data-desc="Manette USB Double Shock 2, filaire, compatible PC et PS2." data-use="Pour jouer sur ordinateur ou PS2 sans problème de batterie, branche et joue." data-fiche="Marque|Double Shock|Connexion|USB filaire|Compatible|PC / PS2|Vibration|Oui">
+<div class="emoji">🎮</div><h3>Manette USB Double Shock2 - FOR USB</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Manette USB')">Ajouter au panier</button></div>
+<div class="card" data-cat="gaming" data-prix="0" data-stock="15" onclick="ouvrirDetail(this)" data-photos="" data-desc="Manette PC sans fil RGB, lumière LED, connexion sans fil." data-use="Pour jouer sur PC sans fil, avec style RGB." data-fiche="Connexion|Sans fil|Éclairage|RGB LED|Compatible|PC">
+<div class="emoji">🎮</div><h3>Manette PC Sans Fil RGB Noire</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Manette PC RGB')">Ajouter au panier</button></div>
+<div class="card" data-cat="tv" data-prix="0" data-stock="10" onclick="ouvrirDetail(this)" data-photos="https://s.alicdn.com/@sc04/kf/H48b861eada3a457183fe2698691f1a38Z.jpg" data-desc="TV Stick XS 97 S3, 4K, Android, Netflix, YouTube, WiFi." data-use="Pour regarder Netflix, YouTube sur ta TV, même si elle n'est pas Smart." data-fiche="Modèle|XS 97 S3|Résolution|4K Ultra HD|Système|Android|Applications|Netflix / YouTube">
+<span class="badge">PROMO</span><img src="https://s.alicdn.com/@sc04/kf/H48b861eada3a457183fe2698691f1a38Z.jpg" onerror="this.style.display='none'"><div class="emoji">📺</div><h3>TV Stick XS 97 S3 - 4K Netflix / YouTube</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'TV Stick XS 97')">Ajouter au panier</button></div>
+<div class="card" data-cat="detecteur" data-prix="0" data-stock="20" onclick="ouvrirDetail(this)" data-photos="https://www.malgache.shop/i/products/mg/d8952c89-cd40-4496-bcb4-67214652803a.webp" data-desc="Détecteur DP-323AE 2 en 1, lumière UV + magnétique MG." data-use="Pour ne plus jamais accepter un faux billet." data-fiche="Modèle|DP-323AE|Détection|UV + MG|Billets|CFA / Euro / Dollar">
+<img src="https://www.malgache.shop/i/products/mg/d8952c89-cd40-4496-bcb4-67214652803a.webp" onerror="this.style.display='none'"><div class="emoji">💰</div><h3>Détecteur DP-323AE - UV + MG - 2 IN 1</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Detecteur DP-323AE')">Ajouter au panier</button></div>
+<div class="card" data-cat="detecteur" data-prix="0" data-stock="6" onclick="ouvrirDetail(this)" data-photos="" data-desc="Détecteur STAR TK-2028, grand modèle, lumière UV puissante." data-use="Pour les boutiques qui reçoivent beaucoup d'argent." data-fiche="Modèle|STAR TK-2028|Détection|UV|Format|Grand modèle">
+<div class="emoji">💰</div><h3>Détecteur STAR TK-2028 - UV - Grand modèle</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Detecteur STAR TK-2028')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="25" onclick="ouvrirDetail(this)" data-photos="https://diengelectronic.com/cdn/shop/files/A570E953-81C1-4FCA-9467-3B15F37E5072.jpg?v=1791746710" data-desc="Écouteurs sans fil K-330, Bluetooth, boîtier de charge." data-use="Pour écouter musique et prendre appels sans fil." data-fiche="Modèle|K-330|Connexion|Bluetooth|Micro|Oui">
+<img src="https://diengelectronic.com/cdn/shop/files/A570E953-81C1-4FCA-9467-3B15F37E5072.jpg?v=1791746710" onerror="this.style.display='none'"><div class="emoji">🎧</div><h3>Écouteurs Sans Fil K-330 Noirs - Bluetooth</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Ecouteurs K-330')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="7" onclick="ouvrirDetail(this)" data-photos="" data-desc="JBL VIP-H28, enceinte puissante, basses profondes." data-use="Pour mettre de l'ambiance, musique forte et claire." data-fiche="Marque|JBL|Modèle|VIP-H28|Connexion|Bluetooth">
+<div class="emoji">🎧</div><h3>JBL VIP-H28</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'JBL VIP-H28')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="18" onclick="ouvrirDetail(this)" data-photos="https://sangelectrostore.com/wp-content/uploads/2025/12/hp990-1.jpg" data-desc="Power Bank HEPU HP-990, 40000mAh, 2 ports USB." data-use="Pour ne jamais tomber en panne de batterie." data-fiche="Marque|HEPU|Modèle|HP-990|Capacité|40000mAh|Ports|2x USB">
+<img src="https://sangelectrostore.com/wp-content/uploads/2025/12/hp990-1.jpg" onerror="this.style.display='none'"><div class="emoji">🔋</div><h3>Power Bank HEPU HP-990 - 40000mAh</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Power Bank HEPU')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="14" onclick="ouvrirDetail(this)" data-photos="https://cdn.v2.tiendanegocio.com/gallery/51166/img_51166_hrcub33hms8xwzn7.jpeg?class=xl" data-desc="WiFi Repeater 300Mbps, amplifie ton WiFi." data-use="Pour avoir du WiFi partout dans la maison." data-fiche="Vitesse|300Mbps|Fonction|Répéteur WiFi|Installation|Bouton WPS">
+<img src="https://cdn.v2.tiendanegocio.com/gallery/51166/img_51166_hrcub33hms8xwzn7.jpeg?class=xl" onerror="this.style.display='none'"><div class="emoji">📶</div><h3>WiFi Repeater 300Mbps - WPS</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'WiFi Repeater')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="11" onclick="ouvrirDetail(this)" data-photos="https://alibuy.lk/wp-content/uploads/2024/09/1-32.jpg" data-desc="Ring Light avec support téléphone, lumière réglable." data-use="Pour faire de belles vidéos TikTok avec une belle lumière." data-fiche="Type|Ring Light + Support|Trépied|Oui|Lumière|Réglable">
+<img src="https://alibuy.lk/wp-content/uploads/2024/09/1-32.jpg" onerror="this.style.display='none'"><div class="emoji">💡</div><h3>Ring Light Phone Holder</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Ring Light')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="9" onclick="ouvrirDetail(this)" data-photos="" data-desc="LED Video Light PK-79, lumière vidéo pro." data-use="Pour éclairer tes vidéos comme un pro." data-fiche="Modèle|PK-79|Type|LED Vidéo|Lumière|Réglable">
+<div class="emoji">💡</div><h3>LED Video Light PK-79</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'LED PK-79')">Ajouter au panier</button></div>
+<div class="card" data-cat="audio" data-prix="0" data-stock="13" onclick="ouvrirDetail(this)" data-photos="https://smartjoys.co/wp-content/uploads/2026/02/Microfono-SX12-Addi-3.jpg" data-desc="Micro SX12 Wireless, sans fil, se branche sur téléphone." data-use="Pour faire des vidéos TikTok avec un son propre." data-fiche="Modèle|SX12|Connexion|Sans fil|Compatible|Téléphone">
+<img src="https://smartjoys.co/wp-content/uploads/2026/02/Microfono-SX12-Addi-3.jpg" onerror="this.style.display='none'"><div class="emoji">🎙️</div><h3>Micro SX12 Wireless</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Micro SX12')">Ajouter au panier</button></div>
+<div class="card" data-cat="maison" data-prix="0" data-stock="22" onclick="ouvrirDetail(this)" data-photos="https://sohago.com/image/household/17/household-22917.jpg" data-desc="Lampe anti-moustiques WD-229, lumière UV." data-use="Pour dormir tranquille sans moustiques." data-fiche="Modèle|WD-229|Type|Lampe UV anti-moustiques|Chimique|Non">
+<img src="https://sohago.com/image/household/17/household-22917.jpg" onerror="this.style.display='none'"><div class="emoji">🦟</div><h3>Mosquito Killer Lamp WD-229</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Mosquito WD-229')">Ajouter au panier</button></div>
+<div class="card" data-cat="maison" data-prix="0" data-stock="5" onclick="ouvrirDetail(this)" data-photos="" data-desc="Ventilateur K801, puissant, silencieux, 3 vitesses." data-use="Pour se rafraîchir à la maison, sans bruit." data-fiche="Modèle|K801|Vitesses|3|Bruit|Silencieux">
+<div class="emoji">🌀</div><h3>Ventilateur K801</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Ventilateur K801')">Ajouter au panier</button></div>
+<div class="card" data-cat="maison" data-prix="0" data-stock="30" onclick="ouvrirDetail(this)" data-photos="mini-fan-rose.jpg,mini-fan-rose.jpg,mini-fan-rose.jpg" data-desc="Mini ventilateur portable Rose, rechargeable USB." data-use="Pour avoir du frais partout, marché, voyage." data-fiche="Couleur|Rose|Chargement|USB Rechargeable|Vitesses|3">
+<img src="mini-fan-rose.jpg" onerror="this.style.display='none'"><div class="emoji">🌀</div><h3>Mini Ventilateur Portable Rose</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Mini Ventilateur Rose')">Ajouter au panier</button></div>
+<div class="card" data-cat="maison" data-prix="0" data-stock="30" onclick="ouvrirDetail(this)" data-photos="mini-fan-blanc.jpg,mini-fan-blanc.jpg,mini-fan-blanc.jpg" data-desc="Mini ventilateur portable Blanc, rechargeable USB." data-use="Pour avoir du frais partout." data-fiche="Couleur|Blanc|Chargement|USB Rechargeable|Vitesses|3">
+<img src="mini-fan-blanc.jpg" onerror="this.style.display='none'"><div class="emoji">🌀</div><h3>Mini Ventilateur Portable Blanc</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Mini Ventilateur Blanc')">Ajouter au panier</button></div>
+<div class="card" data-cat="sport" data-prix="0" data-stock="16" onclick="ouvrirDetail(this)" data-photos="" data-desc="Mass Gainer 500G, protéine + glucides." data-use="Pour grossir proprement et prendre du muscle." data-fiche="Poids|500G|Type|Mass Gainer|But|Prise de poids / Muscle">
+<div class="emoji">💪</div><h3>Mass Gainer 500G</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Mass Gainer')">Ajouter au panier</button></div>
+<div class="card" data-cat="sport" data-prix="0" data-stock="12" onclick="ouvrirDetail(this)" data-photos="" data-desc="Whey Protein, protéine pure pour récupération." data-use="Pour récupérer après sport et construire du muscle." data-fiche="Type|Whey Protein|But|Récupération / Muscle">
+<div class="emoji">💪</div><h3>Whey Protein</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Whey Protein')">Ajouter au panier</button></div>
+<div class="card" data-cat="sport" data-prix="0" data-stock="19" onclick="ouvrirDetail(this)" data-photos="https://complexsupplements.cz/cdn/shop/files/Kreatin-min.png?v=1758652023&width=1600" data-desc="Créatine Monohydrate 300g, 60 doses de 5g." data-use="Pour être plus fort, soulever plus lourd." data-fiche="Poids|300g|Dose|5g - 60 doses|Type|Monohydrate Pure">
+<img src="https://complexsupplements.cz/cdn/shop/files/Kreatin-min.png?v=1758652023&width=1600" onerror="this.style.display='none'"><div class="emoji">💪</div><h3>Créatine Monohydrate - 5g - 300g / 60 doses</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Creatine')">Ajouter au panier</button></div>
+<div class="card" data-cat="livres" data-prix="0" data-stock="40" onclick="ouvrirDetail(this)" data-photos="" data-desc="Lot de livres Développement Personnel." data-use="Pour changer ta mentalité, devenir plus fort." data-fiche="Catégorie|Développement Personnel|Format|Lot 1,2,3,4">
+<div class="emoji">📚</div><h3>Livres Développement Personnel - Lots 1,2,3,4</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Livres Dev Perso')">Ajouter au panier</button></div>
+<div class="card" data-cat="livres" data-prix="0" data-stock="40" onclick="ouvrirDetail(this)" data-photos="" data-desc="Lot de livres Business / Finance." data-use="Pour lancer ton business, comprendre l'argent." data-fiche="Catégorie|Business / Finance|Format|Lot 1,2,3,4">
+<div class="emoji">📚</div><h3>Livres Business / Finance - Lots 1,2,3,4</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'Livres Business')">Ajouter au panier</button></div>
+<div class="card" data-cat="livres" data-prix="0" data-stock="9" onclick="ouvrirDetail(this)" data-photos="" data-desc="La Femme de Ménage, Freida McFadden, thriller à suspense." data-use="Pour les fans de lecture à suspense." data-fiche="Titre|La Femme de Ménage|Auteur|Freida McFadden|Genre|Thriller">
+<div class="emoji">📖</div><h3>La Femme de Ménage - Freida McFadden</h3><p class="price"></p><p class="stock"></p><div class="voir">👁️ Voir détails</div><button onclick="event.stopPropagation();add(this,'La Femme de Menage')">Ajouter au panier</button></div>
+</div>
+<p id="message-vide" style="display:none;text-align:center;padding:20px">Aucun produit trouvé.</p>
+</section>
+<section><h2>📖 Comment commander ?</h2><div class="steps"><div class="step"><b>1</b><br>Tu choisis</div><div class="step"><b>2</b><br>Tu remplis le formulaire</div><div class="step"><b>3</b><br>On t'appelle</div><div class="step"><b>4</b><br>On te livre</div></div>
+<h2 style="margin-top:16px">💳 Paiement</h2><p>Espèce, Wave ou Orange Money - <b>Aucun paiement sur le site</b></p><div class="pay"><span>Espèce à la livraison</span><span>Wave : 77 750 92 11</span><span>Orange Money : 70 747 53 16</span></div></section>
+<section><h2>📦 SUIVRE MA COMMANDE</h2><input id="num" placeholder="N° de commande - Ex: EGK-0012"><input placeholder="Téléphone"><button class="btn-black" onclick="alert('Commande '+document.getElementById('num').value+' : En cours de livraison')">SUIVRE</button><p style="margin-top:10px">🚚 Livraison partout au Sénégal<br>📞 Confirmation par téléphone<br>🛠️ Service après-vente - WhatsApp 77 750 92 11</p></section>
+<section><h2>❓ FAQ</h2><details><summary><b>Vous livrez où ?</b></summary><p>Partout au Sénégal. Prix selon quartier / région / livreur, souvent en promo. WhatsApp pour prix exact.</p></details><details><summary><b>Comment payer ?</b></summary><p>Espèce, Wave 77 750 92 11, Orange Money 70 747 53 16. Aucun paiement sur le site, on vous appelle d'abord.</p></details></section>
+<footer><b>EGK BUSINESS COMPAGNIE</b><br>Malika Montagne - Dakar<br>📞 77 750 92 11 / 70 747 53 16<br>© 2026 EGK Business - Seul la satisfaction qui compte</footer>
+</div>
+<div id="detail"><div class="box-detail">
+<button class="close" onclick="fermerDetail()">X</button>
+<img id="detail-grande" class="grande-photo" src="">
+<div id="detail-minis" class="mini-photos"></div>
+<h2 id="detail-nom" style="border:0;padding:0"></h2>
+<p id="detail-prix" style="color:#e60000;font-weight:900;font-size:18px;margin:6px 0"></p>
+<p id="detail-stock" style="font-weight:800;margin-bottom:10px"></p>
+<p><b>📝 Description :</b><br><span id="detail-desc"></span></p><br>
+<p><b>✅ À quoi ça sert / Utilité :</b><br><span id="detail-use"></span></p><br>
+<p><b>📋 Fiche technique :</b></p><table id="detail-fiche"></table>
+<button class="btn-red" id="detail-btn">AJOUTER AU PANIER</button><br><br>
+<button class="btn-black" onclick="fermerDetail()">← Retour aux produits</button>
+</div></div>
+<div id="panier">
+<h2>🛒 Mon Panier</h2><p id="liste">Panier vide - Ajoute un produit</p><hr style="margin:12px 0">
+<h2>📝 Formulaire de Commande</h2><p style="background:#ffecec;padding:10px;border-radius:8px"><b>⚠️ Aucun paiement sur le site</b><br>Laissez vos coordonnées, nous vous appelons pour confirmer.</p>
+<input placeholder="Nom complet *"><input placeholder="Numéro de téléphone *"><input placeholder="Zone de livraison *"><input placeholder="Adresse / Quartier *"><input placeholder="Précision - appartement, étage...">
+<select><option>Horaire préféré - Matin</option><option>Horaire préféré - Après-midi</option><option>Horaire préféré - Soir</option></select>
+<input placeholder="Point de repère (facultatif)"><label><input type="checkbox" style="width:auto"> Mémoriser mes coordonnées</label>
+<p>Sous-total : <span id="totalPanier">0</span> F | Livraison : À confirmer | <b>Total à payer : <span id="totalPanier2">0</span> F</b></p>
+<button class="btn-red" onclick="envoyerCommande()">ENVOYER MA COMMANDE</button><br><br><button class="btn-black" onclick="document.getElementById('panier').style.display='none'">← Continuer mes achats</button>
+</div>
+<a class="whatsapp" href="https://wa.me/221777509211">💬</a>
+<script>
+let n=0; let listeProduits=[]; let totalPanier=0;
+function formatPrix(p){return p.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");}
+function majStock(){document.querySelectorAll('.card').forEach(function(c){let s=parseInt(c.getAttribute('data-stock')||'0');let el=c.querySelector('.stock');if(el){if(s===0){el.innerText='⛔ Rupture de stock';el.className='stock rupture';}else if(s<=5){el.innerText='⚠️ Plus que '+s+' en stock';el.className='stock faible';}else{el.innerText='✅ En stock : '+s+' disponibles';el.className='stock ok';}}});}
+document.querySelectorAll('.card').forEach(function(c){let p=parseInt(c.getAttribute('data-prix')||'0');let el=c.querySelector('.price');if(el){el.innerText = p>0 ? formatPrix(p)+' F' : 'Prix à confirmer';}}); majStock();
+function add(btn,nom){let card=btn.closest('.card');let prix=parseInt(card.getAttribute('data-prix')||'0');n++;listeProduits.push(nom+' ('+formatPrix(prix)+' F)');totalPanier+=prix;document.getElementById('nb').innerText=n;document.getElementById('liste').innerText=n+' produit(s) : '+listeProduits.join(', ');document.getElementById('totalPanier').innerText=formatPrix(totalPanier);document.getElementById('totalPanier2').innerText=formatPrix(totalPanier);alert(nom+' ajouté au panier ! Continue tes achats.');}
+function openPanier(){document.getElementById('panier').style.display='block';}
+function filtrer(cat,btn){let cartes=document.querySelectorAll('.card');let trouve=0;cartes.forEach(function(c){if(cat==='tout'||c.getAttribute('data-cat')===cat){c.style.display='block';trouve++;}else{c.style.display='none';}});document.getElementById('message-vide').style.display=trouve===0?'block':'none';document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active')});if(btn){btn.classList.add('active')}document.getElementById('produits').scrollIntoView({behavior:'smooth'});}
+function rechercher(){let mot=document.getElementById('recherche').value.toLowerCase().trim();let trouve=0;document.querySelectorAll('.card').forEach(function(c){let nom=c.querySelector('h3').innerText.toLowerCase();if(nom.includes(mot)){c.style.display='block';trouve++;}else{c.style.display='none';}});document.getElementById('message-vide').style.display=trouve===0?'block':'none';}
+function envoyerCommande(){let commandes=JSON.parse(localStorage.getItem('egk_commandes')||'[]');commandes.push({date:new Date().toLocaleDateString(),produits:listeProduits.join(', '),total:totalPanier,statut:'En attente'});localStorage.setItem('egk_commandes',JSON.stringify(commandes));alert('Commande envoyée ! Total : '+formatPrix(totalPanier)+' F. On vous appelle pour confirmer.');document.getElementById('panier').style.display='none';}
+let promos=['🔴 SUPER PROMO EGK - Livraison partout au Sénégal','⚡ MEGA KHEWEUL - Jusqu\'à -40% sur Gaming','🎁 PROMO SPÉCIALE - Détecteur Faux Billets en promo','💪 NOUVEAUTÉ - Créatine + Whey disponibles']; let pi=0; setInterval(function(){pi=(pi+1)%promos.length;document.getElementById('promo').innerText=promos[pi];},4000);
+function ouvrirDetail(card){
+  let nom = card.querySelector('h3').innerText;
+  let prix = parseInt(card.getAttribute('data-prix')||'0');
+  let stock = parseInt(card.getAttribute('data-stock')||'0');
+  let desc = card.getAttribute('data-desc')||'';
+  let use = card.getAttribute('data-use')||'';
+  let fiche = card.getAttribute('data-fiche')||'';
+  let photos = (card.getAttribute('data-photos')||'').split(',').filter(function(p){return p.trim()!==''});
+  let imgPrincipale = card.querySelector('img') ? card.querySelector('img').src : '';
+  if(photos.length===0 && imgPrincipale){photos=[imgPrincipale];}
+  document.getElementById('detail-nom').innerText = nom;
+  document.getElementById('detail-prix').innerText = prix>0 ? formatPrix(prix)+' F' : 'Prix à confirmer';
+  let stockEl=document.getElementById('detail-stock');
+  if(stock===0){stockEl.innerText='⛔ Rupture de stock';stockEl.style.color='#e60000';}
+  else if(stock<=5){stockEl.innerText='⚠️ Plus que '+stock+' en stock - Dépêche-toi !';stockEl.style.color='orange';}
+  else{stockEl.innerText='✅ En stock : '+stock+' disponibles';stockEl.style.color='green';}
+  document.getElementById('detail-desc').innerText = desc;
+  document.getElementById('detail-use').innerText = use;
+  let parts=fiche.split('|'); let html=''; for(let i=0;i<parts.length;i+=2){html+='<tr><td>'+parts[i]+'</td><td>'+(parts[i+1]||'')+'</td></tr>';} document.getElementById('detail-fiche').innerHTML=html;
+  document.getElementById('detail-grande').src = photos[0];
+  document.getElementById('detail-minis').innerHTML = photos.map(function(p,i){return '<img src="'+p+'" onclick="document.getElementById(\'detail-grande\').src=this.src" class="'+(i===0?'active':'')+'">'}).join('');
+  document.getElementById('detail-btn').onclick = function(){ if(stock===0){alert('Rupture de stock');return;} n++; listeProduits.push(nom+' ('+formatPrix(prix)+' F)'); totalPanier+=prix; document.getElementById('nb').innerText=n; document.getElementById('liste').innerText=n+' produit(s) : '+listeProduits.join(', '); document.getElementById('totalPanier').innerText=formatPrix(totalPanier); document.getElementById('totalPanier2').innerText=formatPrix(totalPanier); fermerDetail(); alert(nom+' ajouté au panier !'); };
+  document.getElementById('detail').style.display='block';
+}
+function fermerDetail(){document.getElementById('detail').style.display='none';}
+document.getElementById('detail').addEventListener('click', function(e){ if(e.target.id==='detail'){fermerDetail();} });
+</script>
+</body></html>
