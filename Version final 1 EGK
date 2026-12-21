@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGK BUSINESS</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f5f5f5}
+header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:20px;color:#ffcc00}
+.btn{background:#ffcc00;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card .p{padding:10px}
+.price{color:#008000;font-weight:bold;font-size:18px}
+.thumbs{display:flex;gap:5px;margin-top:5px}
+.thumbs img{width:50px;height:50px;border-radius:6px;cursor:pointer;border:2px solid #ffcc00}
+#cartBox,#adminBox,#loginBox{display:none;position:fixed;inset:0;background:#fff;overflow:auto;padding:15px;z-index:20}
+input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.badge{background:red;color:#fff;border-radius:50%;padding:2px 7px;font-size:12px}
+.gallery-main{width:100%;height:220px;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+
+<header>
+<b>EGK BUSINESS</b>
+<div>
+<button class="btn" onclick="openCart()">🛒 Panier (<span id="cartCount">0</span>)</button>
+<button class="btn" onclick="openLogin()">Patron 🔒 <span id="notifBadge" class="badge" style="display:none">0</span></button>
+</div>
+</header>
+
+<div id="shop" class="grid"></div>
+
+<!-- PANIER -->
+<div id="cartBox">
+<h2>Ton Panier</h2>
+<div id="cartItems"></div>
+<h3>Total : <span id="total">0</span> FCFA</h3>
+<input id="cName" placeholder="Ton nom">
+<input id="cPhone" placeholder="Ton numéro WhatsApp">
+<textarea id="cAddr" placeholder="Ton adresse à Dakar"></textarea>
+<button class="btn" style="width:100%" onclick="commander()">Commander sur WhatsApp ✅</button>
+<button class="btn" style="width:100%;background:#ddd;margin-top:10px" onclick="closeAll()">Fermer</button>
+</div>
+
+<!-- LOGIN PATRON -->
+<div id="loginBox">
+<h2>Espace Patron</h2>
+<input type="password" id="pass" placeholder="Mot de passe">
+<button class="btn" onclick="login()">Entrer</button>
+<button class="btn" style="background:#ddd" onclick="closeAll()">Retour</button>
+</div>
+
+<!-- DASHBOARD PATRON -->
+<div id="adminBox">
+<h2>Dashboard Patron <span id="notifBadge2" class="badge" style="display:none">0</span></h2>
+<p><b>🔔 Nouvelles commandes : <span id="newOrders">0</span></b> <button onclick="marquerLu()">Marquer comme lu</button></p>
+<div id="ordersList"></div>
+<hr>
+<h3>➕ Ajouter un produit (3 photos max)</h3>
+<input id="pName" placeholder="Nom du produit">
+<input id="pPrice" type="number" placeholder="Prix en FCFA">
+<textarea id="pDesc" placeholder="Description"></textarea>
+<label>Photo 1 (principale)</label><input type="file" accept="image/*" onchange="readPhoto(event,0)">
+<label>Photo 2</label><input type="file" accept="image/*" onchange="readPhoto(event,1)">
+<label>Photo 3</label><input type="file" accept="image/*" onchange="readPhoto(event,2)">
+<div id="preview"></div>
+<button class="btn" onclick="ajouterProduit()">Publier le produit 🚀</button>
+<hr>
+<h3>Mes produits</h3>
+<div id="adminProducts"></div>
+<button class="btn" style="background:#ddd" onclick="closeAll()">Fermer</button>
+</div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('egk_products')||'[]');
+let cart = [];
+let orders = JSON.parse(localStorage.getItem('egk_orders')||'[]');
+let tempPhotos = ["","",""];
+let PASSWORD = "EGK2026";
+let WHATSAPP = "221771234567"; // <-- Mets ton numéro ici
+
+if(products.length==0){
+ products=[
+  {name:"Exemple - Montre",price:15000,desc:"Belle montre pour homme",photos:["https://via.placeholder.com/400"]},
+ ];
+ saveProducts();
+}
+
+function saveProducts(){localStorage.setItem('egk_products',JSON.stringify(products)); renderShop(); renderAdminProducts();}
+function saveOrders(){localStorage.setItem('egk_orders',JSON.stringify(orders)); updateNotif();}
+
+function renderShop(){
+ let h="";
+ products.forEach((p,i)=>{
+  h+=`<div class="card">
+   <img src="${p.photos[0]}" onclick="voirPhotos(${i})">
+   <div class="p"><b>${p.name}</b><br><span>${p.desc}</span><br>
+   <span class="price">${p.price} FCFA</span><br>
+   <div class="thumbs">${p.photos.map(ph=>`<img src="${ph}" onclick="voirPhotos(${i})">`).join('')}</div>
+   <button class="btn" style="width:100%;margin-top:8px" onclick="addCart(${i})">Ajouter 🛒</button></div></div>`;
+ });
+ document.getElementById('shop').innerHTML=h;
+}
+function voirPhotos(i){
+ let p=products[i];
+ let gal = p.photos.map((ph,idx)=>`<img src="${ph}" style="width:80px;height:80px;object-fit:cover;border-radius:8px" onclick="document.getElementById('bigImg${i}').src='${ph}'">`).join('');
+ alert("Glisse / Clique sur les petites photos pour voir les 3 photos de : "+p.name);
+}
+function addCart(i){cart.push(products[i]); document.getElementById('cartCount').innerText=cart.length; alert(products[i].name+" ajouté !");}
+
+function openCart(){
+ document.getElementById('cartBox').style.display='block';
+ let h=""; let tot=0;
+ cart.forEach((p,idx)=>{h+=`<p>${p.name} - ${p.price} FCFA <button onclick="removeCart(${idx})">❌</button></p>`; tot+=p.price;});
+ document.getElementById('cartItems').innerHTML=h||"Panier vide";
+ document.getElementById('total').innerText=tot;
+}
+function removeCart(i){cart.splice(i,1); document.getElementById('cartCount').innerText=cart.length; openCart();}
+function closeAll(){document.querySelectorAll('#cartBox,#adminBox,#loginBox').forEach(e=>e.style.display='none');}
+
+function commander(){
+ let name=document.getElementById('cName').value;
+ let phone=document.getElementById('cPhone').value;
+ let addr=document.getElementById('cAddr').value;
+ if(!name||!phone||!addr){alert("Remplis nom, numéro et adresse");return;}
+ let tot=cart.reduce((a,p)=>a+p.price,0);
+ let msg="🔥 NOUVELLE COMMANDE EGK BUSINESS 🔥%0A%0A";
+ cart.forEach(p=>{msg+=`- ${p.name} : ${p.price} FCFA%0A`;});
+ msg+=`%0ATotal : ${tot} FCFA%0AClient : ${name}%0ATel : ${phone}%0AAdresse : ${addr}`;
+ // Sauvegarde commande pour notification patron
+ orders.push({name,phone,addr,total:tot,items:cart.map(p=>p.name),date:new Date().toLocaleString(),lu:false});
+ saveOrders();
+ window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,'_blank');
+ cart=[]; document.getElementById('cartCount').innerText=0; closeAll();
+ alert("Commande envoyée sur WhatsApp !");
+}
+
+function openLogin(){document.getElementById('loginBox').style.display='block';}
+function login(){
+ if(document.getElementById('pass').value===PASSWORD){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('adminBox').style.display='block';
+  renderOrders(); renderAdminProducts();
+ } else alert("Mot de passe faux");
+}
+function readPhoto(e,idx){
+ let r=new FileReader();
+ r.onload=()=>{tempPhotos[idx]=r.result; document.getElementById('preview').innerHTML=tempPhotos.filter(x=>x).map(x=>`<img src="${x}" style="width:70px;height:70px;object-fit:cover;border-radius:8px">`).join('');};
+ r.readAsDataURL(e.target.files[0]);
+}
+function ajouterProduit(){
+ let name=document.getElementById('pName').value;
+ let price=parseInt(document.getElementById('pPrice').value);
+ let desc=document.getElementById('pDesc').value;
+ let photos=tempPhotos.filter(x=>x);
+ if(!name||!price||photos.length==0){alert("Mets nom, prix et au moins 1 photo");return;}
+ products.push({name,price,desc,photos});
+ saveProducts(); tempPhotos=["","",""];
+ document.getElementById('pName').value=""; document.getElementById('pPrice').value=""; document.getElementById('pDesc').value="";
+ alert("Produit publié ! Les clients le voient déjà.");
+}
+function renderAdminProducts(){
+ document.getElementById('adminProducts').innerHTML=products.map((p,i)=>`<p><img src="${p.photos[0]}" style="width:60px;height:60px;object-fit:cover"> ${p.name} - ${p.price} FCFA <button onclick="supprimerProduit(${i})">Supprimer ❌</button></p>`).join('');
+}
+function supprimerProduit(i){if(confirm("Supprimer ce produit ?")){products.splice(i,1); saveProducts();}}
+function renderOrders(){
+ document.getElementById('ordersList').innerHTML=orders.slice().reverse().map(o=>`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:5px 0"><b>${o.name}</b> - ${o.phone}<br>${o.addr}<br>${o.items.join(', ')}<br><b>Total: ${o.total} FCFA</b><br><small>${o.date}</small> ${o.lu?'✅ Lu':'🔴 Nouveau'}</div>`).join('')||"Aucune commande pour l'instant";
+}
+function updateNotif(){
+ let n=orders.filter(o=>!o.lu).length;
+ document.getElementById('newOrders').innerText=n;
+ let b1=document.getElementById('notifBadge'); let b2=document.getElementById('notifBadge2');
+ if(n>0){b1.style.display='inline'; b1.innerText=n; b2.style.display='inline'; b2.innerText=n;}
+ else{b1.style.display='none'; b2.style.display='none';}
+}
+function marquerLu(){orders.forEach(o=>o.lu=true); saveOrders(); renderOrders();}
+
+renderShop(); updateNotif();
+</script>
+</body>
+</html>
