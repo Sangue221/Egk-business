@@ -43,7 +43,9 @@ h3{margin:18px 0 8px}
 footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 .gallery{display:flex;gap:8px;overflow:auto;padding:6px 0}.gallery img{width:110px;height:110px;object-fit:cover;border-radius:10px;flex-shrink:0}
 .thumb{width:80px;height:80px;object-fit:cover;border-radius:8px}
-</style></head><body>
+</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
 
 <header>
 <img id="logoImg" src="logo.jpg.jpeg" alt="EGK" title="EGK - 3 clics pour Patron">
@@ -111,6 +113,17 @@ footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 <div class="drawer" id="detailDrawer"><span class="close" onclick="closeAll()">✕</span><div id="detailContent"></div></div>
 
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDayFx0HeCfIShDEhXsfz7kAYacihGQHlo",
+  authDomain: "egk-business.firebaseapp.com",
+  projectId: "egk-business",
+  storageBucket: "egk-business.firebasestorage.app",
+  messagingSenderId: "953387591102",
+  appId: "1:953387591102:web:bb1cf8b94f87070e6a45ef",
+  measurementId: "G-86SCCXT3HL"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 const CATS=["Tout","Gaming","TV Streaming","Détecteur Faux Billets","Audio","Maison Confort","Sport Nutrition","Livres","Populaires"];
 let cat="Tout", photosTemp=["","",""], editId=null;
 let produits=[
@@ -157,6 +170,18 @@ if(!nom||!tel||!zone||!adr){alert('Remplis : Nom, Téléphone, Zone, Adresse'); 
 if(document.getElementById('f_memo').checked){localStorage.setItem('egk_client',JSON.stringify({nom,tel,adresse:adr}))}
 let liste=panier.map(id=>produits.find(p=>p.id===id)?.nom).join(', ');
 let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nom: ${nom}%0A- Tél: ${tel}%0A- Zone: ${zone}%0A- Adresse: ${adr}%0A- Précision: ${document.getElementById('f_precision').value}%0A- Horaire: ${document.getElementById('f_horaire').value}%0A- Repère: ${document.getElementById('f_repere').value}`;
+// ENVOI VERS DASHBOARD - FIREBASE
+let listeProduits = panier.map(id=>produits.find(p=>p.id===id)?.nom).join(', ');
+db.collection('orders').add({
+  produits: listeProduits,
+  nom: nom, tel: tel, zone: zone, adresse: adr,
+  precision: document.getElementById('f_precision').value,
+  horaire: document.getElementById('f_horaire').value,
+  repere: document.getElementById('f_repere').value,
+  statut: 'Nouvelle',
+  date: new Date().toLocaleString('fr-FR'),
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+}).catch(e=>console.log('Firebase erreur', e));
 window.open('https://wa.me/221777509211?text='+msg,'_blank');
 alert('Commande envoyée sur WhatsApp au 77 750 92 11. On t’appelle pour confirmer. Merci !');
 panier=[]; save(); render(); closeAll();
