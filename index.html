@@ -20,9 +20,9 @@ header .t{color:white; font-weight:900; line-height:1.1}.t span{color:#e11d2e}
 .wrap{padding:0 12px 130px}
 h3{margin:18px 0 8px}
 .cats{display:flex;gap:6px;flex-wrap:wrap}.cats button{padding:8px 13px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}.cats button.active{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card img{width:100%;height:160px;object-fit:cover;background:#eee;cursor:pointer}
+.card .card img{width:100%;height:180px;object-fit:contain;background:#fff;background:#eee;cursor:pointer}
 .card .in{padding:11px}.badge{background:#e11d2e;color:#fff;font-size:10px;padding:3px 7px;border-radius:10px}
 .price{color:#e11d2e;font-weight:900;margin:6px 0}.stock{color:green;font-size:12px}
 .card button{width:100%;background:#111;color:#fff;border:0;padding:10px;border-radius:9px;margin-top:7px;cursor:pointer}.card .detail{background:#eee;color:#111}
@@ -156,7 +156,7 @@ function setCat(c){cat=c; renderCats(); render()}
 function render(){
 let q=(document.getElementById('searchInput').value||"").toLowerCase();
 let list=produits.filter(p=>(cat==="Tout"||p.cat===cat||(cat==="Populaires"))&&p.nom.toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${(p.photos&&p.photos[0])||p.img||'https://via.placeholder.com/400'}" onclick="openDetail(${p.id})"><div class="in"><span class="badge">PROMO</span><br><b>${p.nom}</b><div class="price">${p.prix}</div><div class="stock">✅ ${p.stock||'En stock'}</div><button onclick="openDetail(${p.id})" class="detail">Voir détails - 3 photos</button><button onclick="addPanier(${p.id})">Ajouter au panier</button></div></div>`).join('')||"<p>Aucun produit.</p>";
+document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${(p.photos&&p.photos[0])||p.img||'https://via.placeholder.com/400'}" onclick=onclick="openDetail('${p.id}')"><div class="in"><span class="badge">PROMO</span><br><b>${p.nom}</b><div class="price">${p.prix}</div><div class="stock">✅ ${p.stock||'En stock'}</div><button onclick="openDetail("openDetail('${p.id}')" class="detail">Voir détails - 3 photos</button><button onclick=onclick="openDetail('${p.id}')">Ajouter au panier</button></div></div>`).join('')||"<p>Aucun produit.</p>";
 updateCart();
 }
 function openDetail(id){
