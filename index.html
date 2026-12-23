@@ -1,27 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EGK BUSINESS COMPAGNIE</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f4f4f4;color:#222}
-header{background:#0A1931; text-align:center;padding:10px 10px 6px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+header{background:#0A1931; text-align:center;padding:15px 10px ;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 header img{width: 120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37 ;cursor:pointer}
 header .t{color:white; font-weight:900; line-height:1.1}.t span{color:#e11d2e}
 .slogan{font-size:11px;letter-spacing:1px;color:#FFD700}
 .topinfo{font-size:12px;margin:4px}
 .topbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .topbar button{border:1px solid #ddd;background:#fff;padding:9px 13px;border-radius:20px;font-weight:700;cursor:pointer}
-.banner{background:#000;color:#fff;text-align:center;padding:18px 12px;border:3px solid #f5a800;border-radius:14px;margin:12px}
-.banner img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid #f5a800}
-.banner h2{font-size:26px;margin:8px 0}.banner h2 span{color:#e11d2e}
+.banner{background:#000;color:#fff;text-align:center;padding:8px 12px;border:3px solid #f5a800;border-radius:14px;margin:12px}
+
+.banner h2{font-size:20px;margin:8px 0}.banner h2 span{color:#e11d2e}
 .banner p{font-size:13px}
 .promo{background:#e11d2e;color:#fff;padding:11px;border-radius:8px;font-weight:800;font-size:14px;margin-top:10px}
 .search{display:flex;gap:6px;padding:12px;background:#fff}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px}.search button{background:#e11d2e;color:#fff;border:0;padding:0 16px;border-radius:10px;font-weight:800}
 .wrap{padding:0 12px 130px}
 h3{margin:18px 0 8px}
 .cats{display:flex;gap:6px;flex-wrap:wrap}.cats button{padding:8px 13px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}.cats button.active{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:10px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .card img{width:100%;height:160px;object-fit:cover;background:#eee;cursor:pointer}
 .card .in{padding:11px}.badge{background:#e11d2e;color:#fff;font-size:10px;padding:3px 7px;border-radius:10px}
@@ -52,13 +51,12 @@ footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 <img id="logoImg" src="logo.jpg.jpeg" alt="EGK" title="EGK - 3 clics pour Patron">
 <div class="t">EGK <span>BUSINESS</span> COMPAGNIE</div>
 <div class="slogan">SEUL LA SATISFACTION QUI COMPTE</div>
-<div class="topinfo">📍 Malika Montagne | 📞 77 750 92 11</div>
+<div class="topinfo"style="color:white;font-weight:bold;">📍 Malika Montagne | 📞 77 750 92 11</div>
 <div class="topbar"><button onclick="showCart()">🛒 Panier (<span id="cartCount">0</span>)</button><button onclick="document.getElementById('suivi').scrollIntoView()">📦 Suivre ma commande</button><button onclick="window.open('https://wa.me/221777509211')">💬 WhatsApp</button></div>
-<p style="font-size:10px;color:#999;margin-top:4px">Astuce Patron : 3 clics sur le logo pour ouvrir l'espace Patron</p>
+<p style="display:none;">Astuce Patron : 3 clics sur le logo pour ouvrir l'espace Patron</p>
 </header>
 
 <div class="banner">
-<img src="logo.jpg.jpeg" alt="EGK">
 <h2>BIENVENUE CHEZ <span>EGK</span></h2>
 <p>COMMANDEZ, ON VOUS APPELLE, ON VOUS LIVRE.</p>
 <p style="margin-top:6px">📍 Malika Montagne | 📞 77 750 92 11</p>
@@ -86,7 +84,7 @@ footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 
 <div class="drawer" id="cartDrawer"><span class="close" onclick="closeAll()">✕</span><h2>🧺 Mon Panier</h2><div id="cartItems"></div>
 <h3 style="margin-top:18px">📝 Formulaire de Commande</h3><p style="background:#fff3cd;padding:12px;border-radius:10px;font-size:13px">⚠️ <b>Aucun paiement sur le site.</b><br>Laissez vos coordonnées, nous vous appelons pour confirmer.</p>
-<div class="box" style="padding:0;box-shadow:none"><label>Nom complet *</label><input id="f_nom" placeholder="Ex: Mouhamed Diallo"><label>Numéro de téléphone *</label><input id="f_tel" placeholder="Ex: 77 750 92 11"><label>Zone de livraison *</label><select id="f_zone"><option value="">Choisis ta zone</option><option>Dakar</option><option>Pikine</option><option>Guédiawaye</option><option>Rufisque</option><option>Thiès</option><option>Mbour</option><option>Autre - Sénégal</option></select><label>Adresse / Quartier *</label><input id="f_adresse" placeholder="Ex: Malika Montagne"><label>Précision : appartement, étage (pas obligatoire)</label><input id="f_precision" placeholder="Ex: 2ème étage, porte à droite"><label>Horaire préféré</label><select id="f_horaire"><option>Matin</option><option>Après-midi</option><option>Soir</option></select><label>Point de repère</label><input id="f_repere" placeholder="Ex: En face de la mosquée"></div>
+<div class="box" style="padding:0;box-shadow:none"><label>Nom complet *</label><input id="f_nom" placeholder="Ex: Kany Soumaré"><label>Numéro de téléphone   (on vous appelle sur ce numero) </label><input id="f_tel" placeholder="Ex: 77 750 92 11"><label>Zone de livraison *</label><select id="f_zone"><option value="">Choisis ta zone</option><option>Dakar</option><option>Diourbel</option><option>Fatick</option><option>Kaffrine</option><option>Kaolack</option><option>Kédougou</option><option>Koldq</option--><option>Louga</option><option>Matam</option><option>Saint-Louis</option><option>Sédhiou</option><option>Tambacounda</option><option>Thiès</option><option>Ziguinchor</option><option>Autre Ville du Sénégal</option></select><label>Adresse / Quartier *</label><input id="f_adresse" placeholder="Ex: Malika Montagne"><!--label>Précision : appartement, étage (pas obligatoire)</label--><!--input id="f_precision" placeholder="Ex: 2ème étage, porte à droite"--><!--label>Horaire préféré</label><select id="f_horaire"><option>Matin</option><option>Après-midi</option><option>Soir</option></select><label>Point de repère</label--><input id="f_repere" placeholder="Ex: En face de la mosquée"></div>
 <label style="font-size:13px;margin-top:10px"><input type="checkbox" id="f_memo" checked style="width:auto"> Mémoriser mes coordonnées</label>
 <p style="margin:12px 0"><b>Total à payer : À confirmer</b><br><span style="font-size:12px">Livraison : À confirmer | Total : À confirmer</span></p>
 <button class="btn btnRed" onclick="envoyerCommande()">ENVOYER MA COMMANDE</button><button class="btn btnGrey" style="margin-top:8px" onclick="closeAll()">Continuer mes achats</button></div>
@@ -174,9 +172,7 @@ let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nom
 // ENVOI VERS DASHBOARD - FIREBASE
 let listeProduits = panier.map(id=>produits.find(p=>p.id===id)?.nom).join(', ');
 db.collection('orders').add({
-  produits: listeProduits,
-  nom: nom, tel: tel, zone: zone, adresse: adr,
-  precision: document.getElementById('f_precision').value,
+  produits: listeProduits, nom: nom, tel: tel, zone: zone, adresse: adr, precision: document.getElementById('f_precision').value,
   horaire: document.getElementById('f_horaire').value,
   repere: document.getElementById('f_repere').value,
   statut: 'Nouvelle',
