@@ -123,6 +123,13 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+// PRIX EN DIRECT - FIREBASE
+db.collection('produits').onSnapshot(snap=>{
+  if(snap.empty) return;
+  produits = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  saveLocal(); render(); renderPatronList();
+});
+function saveLocal(){ localStorage.setItem('egk_produits_v2', JSON.stringify(produits)); }
 const CATS=["Tout","Gaming","TV Streaming","Détecteur Faux Billets","Audio","Maison Confort","Sport Nutrition","Livres","Populaires"];
 let cat="Tout", photosTemp=["","",""], editId=null;
 let produits=[
@@ -139,7 +146,7 @@ let saved=localStorage.getItem('egk_produits_v2'); if(saved){try{produits=JSON.p
 let panier=JSON.parse(localStorage.getItem('egk_panier')||"[]");
 let promos=["🔥 MEGA KHEWEUL - Jusqu'à -40% sur Gaming","🎁 PROMO SPÉCIALE - Détecteur Faux Billets en promo","✨ NOUVEAUTÉ - Créatine + Whey disponibles","🚚 SUPER PROMO EGK - Livraison partout au Sénégal"];
 let pi=0; setInterval(()=>{pi=(pi+1)%promos.length; document.getElementById('promoText').textContent=promos[pi]},3000);
-function save(){localStorage.setItem('egk_produits_v2',JSON.stringify(produits)); localStorage.setItem('egk_panier',JSON.stringify(panier))}
+function save(){ saveLocal(); localStorage.setItem('egk_panier',JSON.stringify(panier)) }
 function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
 function setCat(c){cat=c; renderCats(); render()}
 function render(){
@@ -193,11 +200,13 @@ function addPhoto(e,idx){let r=new FileReader(); r.onload=()=>{photosTemp[idx]=r
 function publierProduit(){
 let nom=document.getElementById('p_nom').value; if(!nom){alert('Mets le nom du produit'); return}
 let data={nom,cat:document.getElementById('p_cat').value,prix:document.getElementById('p_prix').value||"Prix à confirmer",stock:document.getElementById('p_stock').value||"En stock",desc:document.getElementById('p_desc').value,fiche:document.getElementById('p_fiche').value,photos:photosTemp.filter(Boolean)};
+
 if(editId){
-let p=produits.find(x=>x.id===editId); if(p){Object.assign(p,data); if(data.photos.length) p.img=data.photos[0];}
-alert('Produit modifié ✅'); editId=null; document.getElementById('publishBtn').textContent='PUBLIER LE PRODUIT ✅'; document.getElementById('cancelEditBtn').style.display='none';
-}else{let np={id:Date.now(),...data,img:data.photos[0]||""}; produits.unshift(np); alert('Produit publié ✅ Le client le voit maintenant.')}
-save(); render(); renderPatronList(); clearForm();
+  db.collection('produits').doc(String(editId)).set({...data, img:data.photos[0]||""});
+} else {
+  db.collection('produits').add({...data, img:data.photos[0]||""});
+}
+saveLocal(); render(); renderPatronList(); clearForm();
 }
 function clearForm(){['p_nom','p_prix','p_stock','p_desc','p_fiche'].forEach(id=>document.getElementById(id).value=''); photosTemp=["","",""]; document.getElementById('previewPhotos').innerHTML=''}
 function annulerModif(){editId=null; clearForm(); document.getElementById('publishBtn').textContent='PUBLIER LE PRODUIT ✅'; document.getElementById('cancelEditBtn').style.display='none'}
