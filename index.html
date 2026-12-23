@@ -165,17 +165,24 @@ let nom=document.getElementById('f_nom').value, tel=document.getElementById('f_t
 if(!nom||!tel||!zone||!adr){alert('Remplis : Nom, Téléphone, Zone, Adresse'); return}
 if(panier.length===0){alert('Ton panier est vide, ajoute un produit d’abord'); return}
 if(document.getElementById('f_memo').checked){localStorage.setItem('egk_client',JSON.stringify({nom,tel,adresse:adr}))}
-let liste=panier.map(id=>produits.find(p=>String(p.id)===String(id))?.nom).join(', ');
-let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nom: ${nom}%0A- Tél: ${tel}%0A- Zone: ${zone}%0A- Adresse: ${adr}`;
-let listeProduits = liste;
+let total=0, hasPrice=false;
+let detailList = panier.map(id=>{
+  let p=produits.find(x=>String(x.id)===String(id));
+  let prixNum = p ? parseInt(String(p.prix).replace(/[^0-9]/g,'')) : 0;
+  if(prixNum>0){ total+=prixNum; hasPrice=true; }
+  return (p?p.nom:'Produit') + ' - ' + (p?p.prix:'');
+}).join(', ');
+let totalText = hasPrice ? total.toLocaleString('fr-FR') + ' FCFA' : 'À confirmer';
+let liste = detailList;
+let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nombre d'articles: ${panier.length}%0A- Total: ${totalText}%0A- Nom: ${nom}%0A- Tél: ${tel}%0A- Zone: ${zone}%0A- Adresse: ${adr}`;
 db.collection('orders').add({
-  produits: listeProduits, nom: nom, tel: tel, zone: zone, adresse: adr, precision: "", horaire: "", repere: "",
+  produits: liste, nombreArticles: panier.length, total: totalText, nom: nom, tel: tel, zone: zone, adresse: adr, precision: "", horaire: "", repere: "",
   statut: 'Nouvelle',
   date: new Date().toLocaleString('fr-FR'),
   createdAt: firebase.firestore.FieldValue.serverTimestamp()
 }).catch(e=>console.log('Firebase erreur', e));
 window.open('https://wa.me/221777509211?text='+msg,'_blank');
-alert('Commande envoyée sur WhatsApp au 77 750 92 11. On t’appelle pour confirmer. Merci !');
+alert('Commande envoyée sur WhatsApp au 77 750 92 11. On t’appelle pour confirmer. Merci ! Total: '+totalText);
 panier=[]; save(); render(); closeAll();
 }
 function closeAll(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('open'))}
