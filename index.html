@@ -125,9 +125,13 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 // PRIX EN DIRECT - FIREBASE
 db.collection('produits').onSnapshot(snap=>{
-  if(snap.empty) return;
-  produits = snap.docs.map(d=>({id:d.id, ...d.data()}));
-  saveLocal(); render(); renderPatronList();
+ if(snap.empty) return;
+  let fb = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  fb.forEach(f=>{
+    let i = produits.findIndex(p=>String(p.id)===String(f.id));
+    if(i>=0) produits[i]=f; else produits.unshift(f);
+  });
+  saveLocal(); render(); renderPatronList();  renderPatronList();
 });
 function saveLocal(){ localStorage.setItem('egk_produits_v2', JSON.stringify(produits)); }
 const CATS=["Tout","Gaming","TV Streaming","Détecteur Faux Billets","Audio","Maison Confort","Sport Nutrition","Livres","Populaires"];
