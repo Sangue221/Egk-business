@@ -12,7 +12,6 @@ header .t{color:white; font-weight:900; line-height:1.1}.t span{color:#e11d2e}
 .topbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 .topbar button{border:1px solid #ddd;background:#fff;padding:9px 13px;border-radius:20px;font-weight:700;cursor:pointer}
 .banner{background:#000;color:#fff;text-align:center;padding:8px 12px;border:3px solid #f5a800;border-radius:14px;margin:12px}
-
 .banner h2{font-size:20px;margin:8px 0}.banner h2 span{color:#e11d2e}
 .banner p{font-size:13px}
 .promo{background:#e11d2e;color:#fff;padding:11px;border-radius:8px;font-weight:800;font-size:14px;margin-top:10px}
@@ -20,10 +19,11 @@ header .t{color:white; font-weight:900; line-height:1.1}.t span{color:#e11d2e}
 .wrap{padding:0 12px 130px}
 h3{margin:18px 0 8px}
 .cats{display:flex;gap:6px;flex-wrap:wrap}.cats button{padding:8px 13px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}.cats button.active{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card .card img{width:100%;height:180px;object-fit:contain;background:#fff;background:#eee;cursor:pointer}
-.card .in{padding:11px}.badge{background:#e11d2e;color:#fff;font-size:10px;padding:3px 7px;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);height:340px;display:flex;flex-direction:column}
+.card img{width:100%;height:150px;object-fit:cover;background:#fff;flex-shrink:0;cursor:pointer}
+.card .in{padding:11px;flex:1;display:flex;flex-direction:column}.badge{background:#e11d2e;color:#fff;font-size:10px;padding:3px 7px;border-radius:10px}
 .price{color:#e11d2e;font-weight:900;margin:6px 0}.stock{color:green;font-size:12px}
 .card button{width:100%;background:#111;color:#fff;border:0;padding:10px;border-radius:9px;margin-top:7px;cursor:pointer}.card .detail{background:#eee;color:#111}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.step{background:#ffecec;padding:14px;border-radius:12px;text-align:center}.step b{font-size:24px;color:#e11d2e}
@@ -46,7 +46,6 @@ footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 </style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-
 <header>
 <img id="logoImg" src="logo.jpg.jpeg" alt="EGK" title="EGK - 3 clics pour Patron">
 <div class="t">EGK <span>BUSINESS</span> COMPAGNIE</div>
@@ -55,40 +54,30 @@ footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 <div class="topbar"><button onclick="showCart()">🛒 Panier (<span id="cartCount">0</span>)</button><button onclick="document.getElementById('suivi').scrollIntoView()">📦 Suivre ma commande</button><button onclick="window.open('https://wa.me/221777509211')">💬 WhatsApp</button></div>
 <p style="display:none;">Astuce Patron : 3 clics sur le logo pour ouvrir l'espace Patron</p>
 </header>
-
 <div class="banner">
 <h2>BIENVENUE CHEZ <span>EGK</span></h2>
 <p>COMMANDEZ, ON VOUS APPELLE, ON VOUS LIVRE.</p>
 <p style="margin-top:6px">📍 Malika Montagne | 📞 77 750 92 11</p>
 <div class="promo" id="promoText">🔥 MEGA KHEWEUL - Jusqu'à -40% sur Gaming</div>
 </div>
-
 <div class="search"><input id="searchInput" placeholder="Chercher un produit... ex: manette, tv, créatine" oninput="render()"><button onclick="render()">Chercher</button></div>
-
 <div class="wrap">
 <h3>📂 Catégories</h3><div class="cats" id="cats"></div>
 <h3>🔥 Produits Populaires</h3><p style="font-size:12px;color:#666">Clique sur un produit pour voir ses 3 photos, description, fiche technique et stock.</p>
 <div class="grid" id="grid"></div>
-
 <div class="box"><h3>🛒 Comment commander ?</h3><div class="steps"><div class="step"><b>1</b><br>Tu choisis</div><div class="step"><b>2</b><br>Tu remplis le formulaire</div><div class="step"><b>3</b><br>On t'appelle</div><div class="step"><b>4</b><br>On te livre</div></div></div>
-
 <div class="box"><h3>💳 Paiement</h3><p><b>Espèce, Wave ou Orange Money - Aucun paiement sur le site.</b></p><p style="margin-top:10px">Wave : <b>77 750 92 11</b><br>Orange Money : <b>77 750 92 11</b><br>Service Client : <b>77 750 92 11</b></p><p style="font-size:12px;color:#555;margin-top:8px">Tu paies à la livraison ou par Wave / Orange Money après confirmation par téléphone.</p></div>
-
 <div class="box" id="suivi"><h3>📦 SUIVRE MA COMMANDE</h3><label>N° de commande</label><input placeholder="Ex: EGK-0012"><label>Téléphone</label><input placeholder="77 750 92 11"><button class="btn btnDark" onclick="alert('On te rappelle au 77 750 92 11 pour ton suivi.')">SUIVRE</button><p style="font-size:12px;margin-top:10px">🚚 Livraison partout au Sénégal<br>📞 Confirmation par téléphone<br>✅ Service après-vente - WhatsApp 77 750 92 11</p></div>
-
 <div class="box"><h3>❓ FAQ</h3><p><b>Vous livrez où ?</b><br>Partout au Sénégal.</p><br><p><b>Comment payer ?</b><br>Espèce, Wave ou Orange Money au 77 750 92 11. Pas de paiement sur le site.</p></div>
 </div>
-
 <div class="fixedCart"><span>🛒 <span id="cartCount2">0</span> produit(s) - Total à confirmer</span><button onclick="showCart()">Voir Panier</button></div>
 <a class="whatsapp" href="https://wa.me/221777509211" target="_blank">💬</a>
-
 <div class="drawer" id="cartDrawer"><span class="close" onclick="closeAll()">✕</span><h2>🧺 Mon Panier</h2><div id="cartItems"></div>
 <h3 style="margin-top:18px">📝 Formulaire de Commande</h3><p style="background:#fff3cd;padding:12px;border-radius:10px;font-size:13px">⚠️ <b>Aucun paiement sur le site.</b><br>Laissez vos coordonnées, nous vous appelons pour confirmer.</p>
-<div class="box" style="padding:0;box-shadow:none"><label>Nom complet *</label><input id="f_nom" placeholder="Ex: Kany Soumaré"><label>Numéro de téléphone   (on vous appelle sur ce numero) </label><input id="f_tel" placeholder="Ex: 77 750 92 11"><label>Zone de livraison *</label><select id="f_zone"><option value="">Choisis ta zone</option><option>Dakar</option><option>Diourbel</option><option>Fatick</option><option>Kaffrine</option><option>Kaolack</option><option>Kédougou</option><option>Koldq</option--><option>Louga</option><option>Matam</option><option>Saint-Louis</option><option>Sédhiou</option><option>Tambacounda</option><option>Thiès</option><option>Ziguinchor</option><option>Autre Ville du Sénégal</option></select><label>Adresse / Quartier *</label><input id="f_adresse" placeholder="Ex: Malika Montagne"><!--label>Précision : appartement, étage (pas obligatoire)</label--><!--input id="f_precision" placeholder="Ex: 2ème étage, porte à droite"--><!--label>Horaire préféré</label><select id="f_horaire"><option>Matin</option><option>Après-midi</option><option>Soir</option></select><label>Point de repère</label--><input id="f_repere" placeholder="Ex: En face de la mosquée"></div>
+<div class="box" style="padding:0;box-shadow:none"><label>Nom complet *</label><input id="f_nom" placeholder="Ex: Kany Soumaré"><label>Numéro de téléphone (on vous appelle sur ce numero) </label><input id="f_tel" placeholder="Ex: 77 750 92 11"><label>Zone de livraison *</label><select id="f_zone"><option value="">Choisis ta zone</option><option>Dakar</option><option>Diourbel</option><option>Fatick</option><option>Kaffrine</option><option>Kaolack</option><option>Kédougou</option><option>Kolda</option><option>Louga</option><option>Matam</option><option>Saint-Louis</option><option>Sédhiou</option><option>Tambacounda</option><option>Thiès</option><option>Ziguinchor</option><option>Autre Ville du Sénégal</option></select><label>Adresse / Quartier *</label><input id="f_adresse" placeholder="Ex: Malika Montagne"></div>
 <label style="font-size:13px;margin-top:10px"><input type="checkbox" id="f_memo" checked style="width:auto"> Mémoriser mes coordonnées</label>
 <p style="margin:12px 0"><b>Total à payer : À confirmer</b><br><span style="font-size:12px">Livraison : À confirmer | Total : À confirmer</span></p>
 <button class="btn btnRed" onclick="envoyerCommande()">ENVOYER MA COMMANDE</button><button class="btn btnGrey" style="margin-top:8px" onclick="closeAll()">Continuer mes achats</button></div>
-
 <div class="drawer" id="patronDrawer"><span class="close" onclick="closeAll()">✕</span>
 <div id="patronLogin"><h2>🔒 Espace Patron</h2><p style="margin:10px 0">Mot de passe patron :</p><input type="password" id="patronPass" placeholder="Mot de passe" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:10px"><button class="btn btnYellow" style="margin-top:12px" onclick="loginPatron()">Entrer</button><p style="font-size:12px;margin-top:8px">Service Client : 77 750 92 11</p></div>
 <div id="patronPanel" style="display:none"><h2>👑 Bienvenue Patron</h2><p style="font-size:13px;margin:6px 0">Ajoute ou modifie un produit. Le client le voit tout de suite.</p>
@@ -108,9 +97,7 @@ footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
 <button class="btn btnGrey" style="margin-top:8px;display:none" id="cancelEditBtn" onclick="annulerModif()">Annuler la modification</button>
 <h3 style="margin-top:18px">Mes produits - Modifier ou Supprimer</h3><div id="patronList"></div>
 <button class="btn btnGrey" style="margin-top:10px" onclick="closeAll()">Fermer</button></div></div>
-
 <div class="drawer" id="detailDrawer"><span class="close" onclick="closeAll()">✕</span><div id="detailContent"></div></div>
-
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDayFx0HeCfIShDEhXsfz7kAYacihGQHlo",
@@ -123,7 +110,6 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-// PRIX EN DIRECT - FIREBASE
 db.collection('produits').onSnapshot(snap=>{
  if(snap.empty) return;
   let fb = snap.docs.map(d=>({id:d.id, ...d.data()}));
@@ -131,7 +117,7 @@ db.collection('produits').onSnapshot(snap=>{
     let i = produits.findIndex(p=>String(p.id)===String(f.id));
     if(i>=0) produits[i]=f; else produits.unshift(f);
   });
-  saveLocal(); render(); renderPatronList();  renderPatronList();
+  saveLocal(); render(); renderPatronList();
 });
 function saveLocal(){ localStorage.setItem('egk_produits_v2', JSON.stringify(produits)); }
 const CATS=["Tout","Gaming","TV Streaming","Détecteur Faux Billets","Audio","Maison Confort","Sport Nutrition","Livres","Populaires"];
@@ -156,19 +142,19 @@ function setCat(c){cat=c; renderCats(); render()}
 function render(){
 let q=(document.getElementById('searchInput').value||"").toLowerCase();
 let list=produits.filter(p=>(cat==="Tout"||p.cat===cat||(cat==="Populaires"))&&p.nom.toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${(p.photos&&p.photos[0])||p.img||'https://via.placeholder.com/400'}" onclick=onclick="openDetail('${p.id}')"><div class="in"><span class="badge">PROMO</span><br><b>${p.nom}</b><div class="price">${p.prix}</div><div class="stock">✅ ${p.stock||'En stock'}</div><button onclick="openDetail("openDetail('${p.id}')" class="detail">Voir détails - 3 photos</button><button onclick=onclick="openDetail('${p.id}')">Ajouter au panier</button></div></div>`).join('')||"<p>Aucun produit.</p>";
+document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${(p.photos&&p.photos[0])||p.img||'https://via.placeholder.com/400'}" onclick="openDetail('${p.id}')"><div class="in"><span class="badge">PROMO</span><br><b>${p.nom}</b><div class="price">${p.prix}</div><div class="stock">✅ ${p.stock||'En stock'}</div><button onclick="openDetail('${p.id}')" class="detail">Voir détails - 3 photos</button><button onclick="addPanier('${p.id}')">Ajouter au panier</button></div></div>`).join('')||"<p>Aucun produit.</p>";
 updateCart();
 }
 function openDetail(id){
-let p=produits.find(x=>x.id===id); if(!p)return;
+let p=produits.find(x=>String(x.id)===String(id)); if(!p)return;
 let imgs=(p.photos&&p.photos.length?p.photos:[p.img]).filter(Boolean);
-document.getElementById('detailContent').innerHTML=`<h2>${p.nom}</h2><p style="font-size:12px;color:#666">Glisse pour voir les 3 photos 👉</p><div class="gallery">${imgs.map(i=>`<img src="${i}" style="width:100%;height:220px">`).join('')}</div><div class="price" style="font-size:18px">${p.prix}</div><div class="stock">✅ ${p.stock||''}</div><h3 style="margin-top:12px">Description</h3><p>${p.desc||''}</p><h3>Fiche technique</h3><p>${p.fiche||''}</p><button class="btn btnRed" onclick="addPanier(${p.id});closeAll();showCart()">AJOUTER AU PANIER</button><button class="btn btnDark" style="margin-top:8px" onclick="closeAll()">Fermer</button>`;
+document.getElementById('detailContent').innerHTML=`<h2>${p.nom}</h2><p style="font-size:12px;color:#666">Glisse pour voir les 3 photos 👉</p><div class="gallery">${imgs.map(i=>`<img src="${i}" style="width:100%;height:220px">`).join('')}</div><div class="price" style="font-size:18px">${p.prix}</div><div class="stock">✅ ${p.stock||''}</div><h3 style="margin-top:12px">Description</h3><p>${p.desc||''}</p><h3>Fiche technique</h3><p>${p.fiche||''}</p><button class="btn btnRed" onclick="addPanier('${p.id}');closeAll();showCart()">AJOUTER AU PANIER</button><button class="btn btnDark" style="margin-top:8px" onclick="closeAll()">Fermer</button>`;
 document.getElementById('detailDrawer').classList.add('open');
 }
 function addPanier(id){panier.push(id); save(); render(); alert('Produit ajouté au panier ✅ Tu peux ajouter d’autres produits.')}
 function updateCart(){document.getElementById('cartCount').textContent=panier.length; document.getElementById('cartCount2').textContent=panier.length}
 function showCart(){
-let items=panier.map(id=>produits.find(p=>p.id===id)).filter(Boolean);
+let items=panier.map(id=>produits.find(p=>String(p.id)===String(id))).filter(Boolean);
 document.getElementById('cartItems').innerHTML=items.length?items.map((p,i)=>`<div style="display:flex;gap:10px;margin:10px 0"><img src="${(p.photos&&p.photos[0])||p.img}" style="width:70px;height:70px;object-fit:cover;border-radius:8px"><div><b>${p.nom}</b><br>${p.prix}<br><button onclick="removePanier(${i})">Retirer</button></div></div>`).join(''):"<p>Panier vide</p>";
 let m=localStorage.getItem('egk_client'); if(m){let c=JSON.parse(m); document.getElementById('f_nom').value=c.nom||''; document.getElementById('f_tel').value=c.tel||''; document.getElementById('f_adresse').value=c.adresse||'';}
 document.getElementById('cartDrawer').classList.add('open');
@@ -177,15 +163,13 @@ function removePanier(i){panier.splice(i,1); save(); showCart(); render()}
 function envoyerCommande(){
 let nom=document.getElementById('f_nom').value, tel=document.getElementById('f_tel').value, zone=document.getElementById('f_zone').value, adr=document.getElementById('f_adresse').value;
 if(!nom||!tel||!zone||!adr){alert('Remplis : Nom, Téléphone, Zone, Adresse'); return}
+if(panier.length===0){alert('Ton panier est vide, ajoute un produit d’abord'); return}
 if(document.getElementById('f_memo').checked){localStorage.setItem('egk_client',JSON.stringify({nom,tel,adresse:adr}))}
-let liste=panier.map(id=>produits.find(p=>p.id===id)?.nom).join(', ');
-let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nom: ${nom}%0A- Tél: ${tel}%0A- Zone: ${zone}%0A- Adresse: ${adr}%0A- Précision: ${document.getElementById('f_precision').value}%0A- Horaire: ${document.getElementById('f_horaire').value}%0A- Repère: ${document.getElementById('f_repere').value}`;
-// ENVOI VERS DASHBOARD - FIREBASE
-let listeProduits = panier.map(id=>produits.find(p=>p.id===id)?.nom).join(', ');
+let liste=panier.map(id=>produits.find(p=>String(p.id)===String(id))?.nom).join(', ');
+let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nom: ${nom}%0A- Tél: ${tel}%0A- Zone: ${zone}%0A- Adresse: ${adr}`;
+let listeProduits = liste;
 db.collection('orders').add({
-  produits: listeProduits, nom: nom, tel: tel, zone: zone, adresse: adr, precision: document.getElementById('f_precision').value,
-  horaire: document.getElementById('f_horaire').value,
-  repere: document.getElementById('f_repere').value,
+  produits: listeProduits, nom: nom, tel: tel, zone: zone, adresse: adr, precision: "", horaire: "", repere: "",
   statut: 'Nouvelle',
   date: new Date().toLocaleString('fr-FR'),
   createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -197,14 +181,12 @@ panier=[]; save(); render(); closeAll();
 function closeAll(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('open'))}
 function openPatron(){closeAll(); document.getElementById('patronDrawer').classList.add('open'); renderPatronList()}
 function loginPatron(){if(document.getElementById('patronPass').value==="EGK2026"){document.getElementById('patronLogin').style.display='none'; document.getElementById('patronPanel').style.display='block'; renderPatronList()}else alert('Mot de passe incorrect')}
-// 3 clics sur le logo = Patron caché
 let clicks=0, timer=null;
 document.getElementById('logoImg').addEventListener('click',()=>{clicks++; clearTimeout(timer); timer=setTimeout(()=>{if(clicks>=3){openPatron()} clicks=0},600)});
 function addPhoto(e,idx){let r=new FileReader(); r.onload=()=>{photosTemp[idx]=r.result; document.getElementById('previewPhotos').innerHTML=photosTemp.filter(Boolean).map(p=>`<img src="${p}" class="thumb">`).join('')}; r.readAsDataURL(e.target.files[0])}
 function publierProduit(){
 let nom=document.getElementById('p_nom').value; if(!nom){alert('Mets le nom du produit'); return}
 let data={nom,cat:document.getElementById('p_cat').value,prix:document.getElementById('p_prix').value||"Prix à confirmer",stock:document.getElementById('p_stock').value||"En stock",desc:document.getElementById('p_desc').value,fiche:document.getElementById('p_fiche').value,photos:photosTemp.filter(Boolean)};
-
 if(editId){
   db.collection('produits').doc(String(editId)).set({...data, img:data.photos[0]||""});
 } else {
@@ -215,14 +197,14 @@ saveLocal(); render(); renderPatronList(); clearForm();
 function clearForm(){['p_nom','p_prix','p_stock','p_desc','p_fiche'].forEach(id=>document.getElementById(id).value=''); photosTemp=["","",""]; document.getElementById('previewPhotos').innerHTML=''}
 function annulerModif(){editId=null; clearForm(); document.getElementById('publishBtn').textContent='PUBLIER LE PRODUIT ✅'; document.getElementById('cancelEditBtn').style.display='none'}
 function modifierProduit(id){
-let p=produits.find(x=>x.id===id); if(!p)return; editId=id;
+let p=produits.find(x=>String(x.id)===String(id)); if(!p)return; editId=id;
 document.getElementById('p_nom').value=p.nom; document.getElementById('p_prix').value=p.prix; document.getElementById('p_cat').value=p.cat; document.getElementById('p_stock').value=p.stock||''; document.getElementById('p_desc').value=p.desc||''; document.getElementById('p_fiche').value=p.fiche||'';
 photosTemp=[...(p.photos||[]), "",""].slice(0,3); document.getElementById('previewPhotos').innerHTML=photosTemp.filter(Boolean).map(x=>`<img src="${x}" class="thumb">`).join('');
 document.getElementById('publishBtn').textContent='ENREGISTRER LES MODIFICATIONS ✅'; document.getElementById('cancelEditBtn').style.display='block';
 window.scrollTo(0,0); alert('Tu peux maintenant changer le nom, le prix, les photos, la description. Puis clique sur Enregistrer.');
 }
-function renderPatronList(){document.getElementById('patronList').innerHTML=produits.slice(0,30).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee"><span style="flex:1">${p.nom}</span><button onclick="modifierProduit(${p.id})" style="background:#f5a800;border:0;padding:7px 10px;border-radius:8px;margin-right:6px">Modifier</button><button onclick="supprimerProduit(${p.id})" style="background:#eee;border:0;padding:7px 10px;border-radius:8px">Supprimer</button></div>`).join('')}
-function supprimerProduit(id){if(confirm('Supprimer ce produit ?')){produits=produits.filter(p=>p.id!==id); save(); render(); renderPatronList()}}
+function renderPatronList(){document.getElementById('patronList').innerHTML=produits.slice(0,30).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee"><span style="flex:1">${p.nom}</span><button onclick="modifierProduit('${p.id}')" style="background:#f5a800;border:0;padding:7px 10px;border-radius:8px;margin-right:6px">Modifier</button><button onclick="supprimerProduit('${p.id}')" style="background:#eee;border:0;padding:7px 10px;border-radius:8px">Supprimer</button></div>`).join('')}
+function supprimerProduit(id){if(confirm('Supprimer ce produit ?')){produits=produits.filter(p=>String(p.id)!==String(id)); save(); render(); renderPatronList()}}
 renderCats(); render();
 </script>
 </body></html>
