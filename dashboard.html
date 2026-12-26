@@ -56,17 +56,16 @@ function verifier(){
   }
 }
 function prixEnNombre(txt){
-  if(!txt) return 0;
+  if(txt===null || txt===undefined) return 0;
+  if(typeof txt === 'number') return txt;
   let n = parseInt(String(txt).replace(/[^0-9]/g,''));
   return isNaN(n) ? 0 : n;
 }
 let allOrders = [];
 function afficher(){
-  // On n'utilise pas orderBy, parce que si une commande n'a pas createdAt, orderBy fait planter tout le dashboard
   db.collection('orders').onSnapshot(snap=>{
     allOrders = [];
     snap.forEach(doc=>{ let d = doc.data(); allOrders.push({id: doc.id, ...d}); });
-    // On trie nous-mêmes, sans faire planter si createdAt manque
     allOrders.sort((a,b)=> (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0) - (a && a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0));
     let cmds = allOrders;
     document.getElementById('nbCmd').innerText = cmds.length;
@@ -80,8 +79,30 @@ function afficher(){
   }, err=>{
     document.getElementById('firebaseErreur').innerText = '❌ Erreur Firebase : ' + err.message + ' - Vérifie les Règles dans Firestore.';
   });
-  window.valider = function(id){ db.collection('orders').doc(id).update({statut:'Livrée'}); }
-  window.supprimerCommande = function(id){ if(confirm('Supprimer cette commande dans Firebase ?')){ db.collection('orders').doc(id).delete(); } }
+}
+// CORRECTION SUPPRESSION : avant, delete() ne disait rien si ça bloquait. Maintenant il dit si ça a marché ou pourquoi ça a bloqué.
+window.valider = function(id){
+  db.collection('orders').doc(id).update({statut:'Livrée'})
+  .then(()=>{ alert('Commande marquée Livrée ✅'); })
+  .catch(e=>{ alert('Impossible de valider : ' + e.message + ' - Vérifie les Règles Firebase'); });
+}
+window.supprimerCommande = function(id){
+  if(confirm('Supprimer cette commande dans Firebase ?')){
+    // On enlève tout de suite de l'écran, pour ne pas avoir besoin de rafraîchir
+    allOrders = allOrders.filter(c=>String(c.id)!==String(id));
+    // On rafraîchit l'affichage tout de suite
+    let cmds = allOrders;
+    document.getElementById('nbCmd').innerText = cmds.length;
+    document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
+    document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
+    let totalCA = 0; cmds.forEach(c=>{ totalCA += prixEnNombre(c.total); });
+    document.getElementById('ca').innerText = totalCA > 0 ? totalCA.toLocaleString('fr-FR') + ' FCFA' : '0 FCFA';
+    document.getElementById('liste').innerHTML = cmds.map((c)=>'<tr><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+c.statut+'</td><td><button onclick="valider(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>').join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande pour le moment</td></tr>';
+
+    db.collection('orders').doc(id).delete()
+    .then(()=>{ alert('Commande supprimée ✅'); })
+    .catch(e=>{ alert('Impossible de supprimer : ' + e.message + ' - Va dans Firebase > Firestore > Règles et mets allow read, write: if true, puis Publier'); });
+  }
 }
 function afficherProduits(){
   db.collection('produits').onSnapshot(snap=>{
@@ -89,7 +110,15 @@ function afficherProduits(){
     snap.forEach(doc=>{ prods.push({id:doc.id, ...doc.data()}); });
     document.getElementById('nbProd').innerText = '(' + prods.length + ')';
     document.getElementById('listeProduits').innerHTML = prods.length ? prods.map(p=>'<div class="prod"><img src="'+((p.photos&&p.photos[0])||p.img||'')+'"><div style="flex:1"><b>'+(p.nom||'')+'</b><br>'+(p.cat||'')+' - '+(p.prix||'')+' - '+(p.stock||'')+'</div><button onclick="supprimerProduitDashboard(\''+p.id+'\')">🗑️ Supprimer</button></div>').join('') : 'Aucun produit dans Firebase';
+  }, err=>{
+    document.getElementById('listeProduits').innerText = 'Erreur produits : ' + err.message;
   });
-  window.supprimerProduitDashboard = function(id){ if(confirm('Supprimer ce produit du site aussi ?')){ db.collection('produits').doc(id).delete(); } }
+}
+window.supprimerProduitDashboard = function(id){
+  if(confirm('Supprimer ce produit du site aussi ?')){
+    db.collection('produits').doc(id).delete()
+    .then(()=>{ alert('Produit supprimé ✅'); })
+    .catch(e=>{ alert('Impossible de supprimer le produit : ' + e.message + ' - Vérifie les Règles Firebase'); });
+  }
 }
 </script></body></html>
