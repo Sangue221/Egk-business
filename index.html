@@ -115,18 +115,32 @@ let produits=[
 ];
 let saved=localStorage.getItem('egk_produits_v2'); if(saved){try{produits=JSON.parse(saved)}catch(e){}}
 function saveLocal(){ try{ localStorage.setItem('egk_produits_v2', JSON.stringify(produits)); }catch(e){} }
-// CORRECTION DASHBOARD : On prend 100% Firebase, sinon le dashboard et le site ne sont jamais pareils.
-// Si Firebase a des produits, on remplace tout par Firebase. Si un produit est supprimé dans le dashboard, il disparaît aussi ici.
 db.collection('produits').onSnapshot(snap=>{
   if(snap.empty) return;
   produits = snap.docs.map(d=>({id:d.id, ...d.data()}));
-  saveLocal(); render(); renderPatronList();
+  saveLocal(); render(); renderPatronList(); updateCart();
 }, err=>{ console.log('Firebase produits erreur', err); });
 let panier=[]; try{ panier=JSON.parse(localStorage.getItem('egk_panier')||"[]"); }catch(e){ panier=[]; }
 let promos=["🔥 MEGA KHEWEUL - Jusqu'à -40% sur Gaming","🎁 PROMO SPÉCIALE - Détecteur Faux Billets en promo","✨ NOUVEAUTÉ - Créatine + Whey disponibles","🚚 SUPER PROMO EGK - Livraison partout au Sénégal"];
 let pi=0; setInterval(()=>{pi=(pi+1)%promos.length; let el=document.getElementById('promoText'); if(el) el.textContent=promos[pi]},3000);
 function save(){ saveLocal(); try{ localStorage.setItem('egk_panier',JSON.stringify(panier)); }catch(e){} }
-function calcTotal(){let t=0,ok=false; panier.forEach(id=>{let p=produits.find(x=>String(x.id)===String(id)); if(!p) return; let n=parseInt(String(p.prix||"").replace(/[^0-9]/g,'')); if(n>0){t+=n; ok=true;}}); return ok? t.toLocaleString('fr-FR')+' FCFA' : 'À confirmer';}
+// CORRECTION TOTAL AUTOMATIQUE : on calcule toujours en nombre, même si prix = 14900 ou "14900 FCFA"
+function prixNombre(p){
+  if(p===null || p===undefined) return 0;
+  if(typeof p === 'number') return p;
+  let n = parseInt(String(p).replace(/[^0-9]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+function calcTotal(){
+  let t=0, ok=false;
+  panier.forEach(id=>{
+    let p=produits.find(x=>String(x.id)===String(id));
+    if(!p) return;
+    let n=prixNombre(p.prix);
+    if(n>0){ t+=n; ok=true; }
+  });
+  return ok ? t.toLocaleString('fr-FR')+' FCFA' : 'À confirmer';
+}
 function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
 function setCat(c){cat=c; renderCats(); render()}
 function render(){
@@ -141,8 +155,26 @@ let imgs=(p.photos&&p.photos.length?p.photos:[p.img]).filter(Boolean);
 document.getElementById('detailContent').innerHTML=`<h2>${p.nom}</h2><p style="font-size:12px;color:#666">Glisse pour voir les 3 photos 👉</p><div class="gallery">${imgs.map(i=>`<img src="${i}" style="width:100%;height:220px">`).join('')}</div><div class="price" style="font-size:18px">${p.prix}</div><div class="stock">✅ ${p.stock||''}</div><h3 style="margin-top:12px">Description</h3><p>${p.desc||''}</p><h3>Fiche technique</h3><p>${p.fiche||''}</p><button class="btn btnRed" onclick="addPanier('${p.id}');closeAll();showCart()">AJOUTER AU PANIER</button><button class="btn btnDark" style="margin-top:8px" onclick="closeAll()">Fermer</button>`;
 document.getElementById('detailDrawer').classList.add('open');
 }
-function addPanier(id){panier.push(id); save(); render(); alert('Produit ajouté au panier ✅ Tu peux ajouter d’autres produits.')}
-function updateCart(){try{document.getElementById('cartCount').textContent=panier.length; document.getElementById('cartCount2').textContent=panier.length; let tt=calcTotal(); let fx=document.getElementById('fixedCartText'); if(fx) fx.innerHTML='🛒 '+panier.length+' produit(s) - Total: '+tt; let ct=document.getElementById('cartTotalText'); if(ct) ct.textContent='Total à payer : '+tt;}catch(e){console.log('updateCart erreur',e)}}
+// CORRECTION TOTAL : on met à jour le total AVANT, PENDANT et APRES, pour ne plus avoir besoin de rafraîchir
+function addPanier(id){
+  panier.push(id);
+  save();
+  updateCart();
+  render();
+  updateCart();
+  setTimeout(()=>{ updateCart(); }, 100);
+  alert('Produit ajouté au panier ✅ Tu peux ajouter d’autres produits.');
+  setTimeout(()=>{ updateCart(); }, 200);
+}
+function updateCart(){
+  try{
+    let tt = calcTotal();
+    let c1 = document.getElementById('cartCount'); if(c1) c1.textContent = panier.length;
+    let c2 = document.getElementById('cartCount2'); if(c2) c2.textContent = panier.length;
+    let fx = document.getElementById('fixedCartText'); if(fx) fx.innerHTML = '🛒 ' + panier.length + ' produit(s) - Total: ' + tt;
+    let ct = document.getElementById('cartTotalText'); if(ct) ct.textContent = 'Total à payer : ' + tt;
+  }catch(e){ console.log('updateCart erreur', e); }
+}
 function showCart(){
 try{
 let items=panier.map(id=>produits.find(p=>String(p.id)===String(id))).filter(Boolean);
@@ -153,7 +185,7 @@ document.getElementById('cartDrawer').classList.add('open');
 setTimeout(()=>{let f=document.getElementById('formClient'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'});},200);
 }catch(e){alert('Erreur panier : '+e.message); document.getElementById('cartDrawer').classList.add('open');}
 }
-function removePanier(i){panier.splice(i,1); save(); showCart(); render()}
+function removePanier(i){panier.splice(i,1); save(); updateCart(); showCart(); render(); updateCart();}
 function envoyerCommande(){
 let nom=document.getElementById('f_nom').value.trim();
 let tel=document.getElementById('f_tel').value.trim();
@@ -173,7 +205,7 @@ if(document.getElementById('f_memo').checked){localStorage.setItem('egk_client',
 let total=0, hasPrice=false;
 let detailList = panier.map(id=>{
   let p=produits.find(x=>String(x.id)===String(id));
-  let prixNum = p ? parseInt(String(p.prix||"").replace(/[^0-9]/g,'')) : 0;
+  let prixNum = p ? prixNombre(p.prix) : 0;
   if(prixNum>0){ total+=prixNum; hasPrice=true; }
   return (p?p.nom:'Produit') + ' - ' + (p?p.prix:'');
 }).join(', ');
@@ -182,11 +214,11 @@ let msg=`Bonjour EGK BUSINESS, nouvelle commande:\n- Produits: ${detailList}\n- 
 db.collection('orders').add({ produits: detailList, nombreArticles: panier.length, total: totalText, nom: nom, tel: tel, zone: zone, adresse: adr, statut: 'Nouvelle', date: new Date().toLocaleString('fr-FR'), createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(()=>{
   window.open('https://wa.me/221777509211?text='+encodeURIComponent(msg),'_blank');
   alert('Commande envoyée sur WhatsApp. On t’appelle pour confirmer. Merci ! Total: '+totalText);
-  panier=[]; save(); render(); closeAll();
+  panier=[]; save(); updateCart(); render(); closeAll();
 }).catch(e=>{
   window.open('https://wa.me/221777509211?text='+encodeURIComponent(msg),'_blank');
   alert('Commande envoyée sur WhatsApp. Total: '+totalText);
-  panier=[]; save(); render(); closeAll();
+  panier=[]; save(); updateCart(); render(); closeAll();
 });
 }
 function closeAll(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('open'))}
@@ -215,7 +247,7 @@ document.getElementById('publishBtn').textContent='ENREGISTRER LES MODIFICATIONS
 window.scrollTo(0,0); alert('Tu modifies SEULEMENT : '+p.nom+'. Les autres ne seront pas touchés.');
 }
 function renderPatronList(){document.getElementById('patronList').innerHTML=produits.slice(0,50).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee"><span style="flex:1">${p.nom} - [${p.cat}]</span><button onclick="modifierProduit('${p.id}')" style="background:#f5a800;border:0;padding:7px 10px;border-radius:8px;margin-right:6px">Modifier</button><button onclick="supprimerProduit('${p.id}')" style="background:#eee;border:0;padding:7px 10px;border-radius:8px">Supprimer</button></div>`).join('')}
-function supprimerProduit(id){if(confirm('Supprimer ce produit ?')){db.collection('produits').doc(String(id)).delete().then(()=>{produits=produits.filter(p=>String(p.id)!==String(id)); save(); render(); renderPatronList();}).catch(e=>{alert('Erreur suppression Firebase : '+e.message);});}}
-renderCats(); render();
+function supprimerProduit(id){if(confirm('Supprimer ce produit ?')){db.collection('produits').doc(String(id)).delete().then(()=>{produits=produits.filter(p=>String(p.id)!==String(id)); save(); render(); renderPatronList(); updateCart();}).catch(e=>{alert('Erreur suppression Firebase : '+e.message);});}}
+renderCats(); render(); updateCart();
 </script>
 </body></html>
