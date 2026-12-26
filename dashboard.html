@@ -44,6 +44,8 @@ button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;c
 <div class="box"><p>⏳ En attente</p><b id="attente">0</b></div>
 <div class="box"><p>✅ Livrées</p><b id="livrees">0</b></div>
 </div>
+<br>
+<button onclick="toutEffacer()" style="background:#e11d2e;padding:14px 20px;font-weight:900;width:100%">🗑️ Tout effacer - Tout mettre à zéro</button>
 <p id="firebaseErreur" style="color:red;margin-top:10px"></p>
 <h2 style="margin-top:20px">📦 Commandes</h2>
 <table>
@@ -67,9 +69,7 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-function dire(msg){
-  document.getElementById('message').innerText = msg;
-}
+function dire(msg){ document.getElementById('message').innerText = msg; }
 function verifier(){
   let m = document.getElementById('mdp').value;
   if(m === 'EGK2026'){
@@ -94,11 +94,7 @@ function rendreListe(){
   document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
   document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
   let totalCA = 0;
-  cmds.forEach(c=>{
-    if(c.statut==='Livrée'){
-      totalCA += prixEnNombre(c.total);
-    }
-  });
+  cmds.forEach(c=>{ if(c.statut==='Livrée'){ totalCA += prixEnNombre(c.total); } });
   document.getElementById('ca').innerText = totalCA.toLocaleString('fr-FR') + ' FCFA';
   document.getElementById('liste').innerHTML = cmds.map((c)=>{
     let estLivree = c.statut === 'Livrée';
@@ -129,6 +125,13 @@ function supprimerCommande(id){
   db.collection('orders').doc(id).delete()
   .then(()=>{ dire('Commande supprimée ✅'); })
   .catch(e=>{ dire('Impossible de supprimer : ' + e.message); });
+}
+function toutEffacer(){
+  dire('Suppression de toutes les commandes...');
+  let copies = allOrders.slice();
+  if(copies.length===0){ dire('Déjà à zéro, aucune commande.'); return; }
+  let promises = copies.map(c=> db.collection('orders').doc(c.id).delete());
+  Promise.all(promises).then(()=>{ dire('Tout effacé ✅ Tout est à zéro : 0 commande, 0 FCFA.'); }).catch(e=>{ dire('Impossible de tout effacer : ' + e.message); });
 }
 function afficherProduits(){
   db.collection('produits').onSnapshot(snap=>{
