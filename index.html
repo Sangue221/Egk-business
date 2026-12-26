@@ -1,205 +1,95 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EGK BUSINESS COMPAGNIE</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f4f4;color:#222}
-header{background:#0A1931; text-align:center;padding:15px 10px ;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-header img{width: 120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37 ;cursor:pointer}
-header .t{color:white; font-weight:900; line-height:1.1}.t span{color:#e11d2e}
-.slogan{font-size:11px;letter-spacing:1px;color:#FFD700}
-.topinfo{font-size:12px;margin:4px}
-.topbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
-.topbar button{border:1px solid #ddd;background:#fff;padding:9px 13px;border-radius:20px;font-weight:700;cursor:pointer}
-.banner{background:#000;color:#fff;text-align:center;padding:8px 12px;border:3px solid #f5a800;border-radius:14px;margin:12px}
-.banner h2{font-size:20px;margin:8px 0}.banner h2 span{color:#e11d2e}
-.banner p{font-size:13px}
-.promo{background:#e11d2e;color:#fff;padding:11px;border-radius:8px;font-weight:800;font-size:14px;margin-top:10px}
-.search{display:flex;gap:6px;padding:12px;background:#fff}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px}.search button{background:#e11d2e;color:#fff;border:0;padding:0 16px;border-radius:10px;font-weight:800}
-.wrap{padding:0 12px 130px}
-h3{margin:18px 0 8px}
-.cats{display:flex;gap:6px;flex-wrap:wrap}.cats button{padding:8px 13px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}.cats button.active{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:10px}
-.card{background:#fff;border-radius:14px;overflow:visible;box-shadow:0 2px 8px rgba(0,0,0,.08);height:auto;display:flex;flex-direction:column}
-.card img{width:100%;height:150px;object-fit:cover;background:#fff;flex-shrink:0;cursor:pointer}
-.card .in{padding:11px;flex:1;display:flex;flex-direction:column;overflow:visible}.badge{background:#e11d2e;color:#fff;font-size:10px;padding:3px 7px;border-radius:10px}
-.price{color:#e11d2e;font-weight:900;margin:6px 0}.stock{color:green;font-size:12px}
-.card button{width:100%;background:#111;color:#fff;border:0;padding:12px;border-radius:9px;margin-top:7px;cursor:pointer;display:block!important;visibility:visible!important;opacity:1!important}.card .detail{background:#eee;color:#111}
-@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:8px}.card img{height:120px}.card .in{padding:8px}.card button{padding:10px;font-size:13px}}
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.step{background:#ffecec;padding:14px;border-radius:12px;text-align:center}.step b{font-size:24px;color:#e11d2e}
-.box{background:#fff;padding:16px;border-radius:14px;margin-top:14px}
-.box label{display:block;font-weight:700;font-size:13px;margin:16px 0 5px}
-.box input,.box select,.box textarea{width:100%;padding:14px;margin:0 0 10px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fafafa}
-.box textarea{min-height:70px}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;cursor:pointer}
-.btnRed{background:#e11d2e;color:#fff}.btnDark{background:#111;color:#fff}.btnYellow{background:#f5a800}.btnGrey{background:#eee}
-.patronBox label{display:block;font-weight:700;font-size:13px;margin:18px 0 5px}
-.patronBox input,.patronBox select,.patronBox textarea{width:100%;padding:14px;margin:0 0 10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.fixedCart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:200}
-.fixedCart button{background:#e11d2e;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-weight:800}
-.drawer{position:fixed;top:0;right:-100%;width:94%;max-width:430px;height:100%;background:#fff;z-index:300;overflow:auto;padding:18px;transition:.3s;box-shadow:-5px 0 20px rgba(0,0,0,.2)}
-.drawer.open{right:0}.close{float:right;font-size:24px;cursor:pointer}
-.whatsapp{position:fixed;bottom:75px;right:14px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:200;text-decoration:none}
-footer{background:#111;color:#fff;text-align:center;padding:18px;font-size:12px}
-.gallery{display:flex;gap:8px;overflow:auto;padding:6px 0}.gallery img{width:110px;height:110px;object-fit:cover;border-radius:10px;flex-shrink:0}
-.thumb{width:80px;height:80px;object-fit:cover;border-radius:8px}
-</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EGK - Dashboard</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f2f2f2;padding:16px}h1{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}} .box{background:#fff;padding:18px;border-radius:12px;text-align:center} .box b{font-size:26px;color:#e60000} table{width:100%;background:#fff;border-radius:12px;margin-top:14px;border-collapse:collapse} td,th{padding:10px;border-bottom:1px solid #eee;font-size:13px} button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer} #lock{max-width:400px;margin:80px auto;background:#fff;padding:24px;border-radius:14px;text-align:center} #lock input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px} #lock button{background:#e60000;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:900;cursor:pointer} .prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee} .prod img{width:60px;height:60px;object-fit:cover;border-radius:8px}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-<header>
-<img id="logoImg" src="logo.jpg.jpeg" alt="EGK" title="EGK - 3 clics pour Patron">
-<div class="t">EGK <span>BUSINESS</span> COMPAGNIE</div>
-<div class="slogan">SEUL LA SATISFACTION QUI COMPTE</div>
-<div class="topinfo"style="color:white;font-weight:bold;">📍 Malika Montagne | 📞 77 750 92 11</div>
-<div class="topbar"><button onclick="showCart()">🛒 Panier (<span id="cartCount">0</span>)</button><button onclick="document.getElementById('suivi').scrollIntoView()">📦 Suivre ma commande</button><button onclick="window.open('https://wa.me/221777509211')">💬 WhatsApp</button></div>
-</header>
-<div class="banner">
-<h2>BIENVENUE CHEZ <span>EGK</span></h2>
-<p>COMMANDEZ, ON VOUS APPELLE, ON VOUS LIVRE.</p>
-<p style="margin-top:6px">📍 Malika Montagne | 📞 77 750 92 11</p>
-<div class="promo" id="promoText">🔥 MEGA KHEWEUL - Jusqu'à -40% sur Gaming</div>
+
+<div id="lock">
+<h1>🔒 EGK - Dashboard Privé</h1><p>Propriétaire seulement</p>
+<input type="password" id="mdp" placeholder="Mot de passe">
+<button onclick="verifier()">ENTRER</button>
+<p id="erreur" style="color:red;margin-top:8px"></p>
 </div>
-<div class="search"><input id="searchInput" placeholder="Chercher un produit... ex: manette, tv, créatine" oninput="render()"><button onclick="render()">Chercher</button></div>
-<div class="wrap">
-<h3>📂 Catégories</h3><div class="cats" id="cats"></div>
-<h3>🔥 Produits Populaires</h3><p style="font-size:12px;color:#666">Clique sur un produit pour voir ses 3 photos, description, fiche technique et stock.</p>
-<div class="grid" id="grid"></div>
-<div class="box"><h3>🛒 Comment commander ?</h3><div class="steps"><div class="step"><b>1</b><br>Tu choisis</div><div class="step"><b>2</b><br>Tu remplis le formulaire</div><div class="step"><b>3</b><br>On t'appelle</div><div class="step"><b>4</b><br>On te livre</div></div></div>
-<div class="box"><h3>💳 Paiement</h3><p><b>Espèce, Wave ou Orange Money - Aucun paiement sur le site.</b></p><p style="margin-top:10px">Wave : <b>77 750 92 11</b><br>Orange Money : <b>77 750 92 11</b><br>Service Client : <b>77 750 92 11</b></p></div>
-<div class="box" id="suivi"><h3>📦 SUIVRE MA COMMANDE</h3><label>N° de commande</label><input placeholder="Ex: EGK-0012"><label>Téléphone</label><input placeholder="77 750 92 11"><button class="btn btnDark" onclick="alert('On te rappelle au 77 750 92 11 pour ton suivi.')">SUIVRE</button></div>
-<div class="box"><h3>❓ FAQ</h3><p><b>Vous livrez où ?</b><br>Partout au Sénégal.</p><br><p><b>Comment payer ?</b><br>Espèce, Wave ou Orange Money au 77 750 92 11. Pas de paiement sur le site.</p></div>
+
+<div id="contenu" style="display:none">
+  <img src="logo.jpg.jpeg" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37">
+<h1>⭐ EGK BUSINESS - Dashboard</h1><p>Malika Montagne | 77 750 92 11 - Toi seul, le propriétaire</p><br>
+<div class="grid">
+<div class="box"><p>💰 Chiffre d'affaires</p><b id="ca">0 F</b></div>
+<div class="box"><p>📦 Commandes</p><b id="nbCmd">0</b></div>
+<div class="box"><p>⏳ En attente</p><b id="attente">0</b></div>
+<div class="box"><p>✅ Livrées</p><b id="livrees">0</b></div>
 </div>
-<div class="fixedCart"><span id="fixedCartText">🛒 <span id="cartCount2">0</span> produit(s) - Total à confirmer</span><button onclick="showCart()">Voir Panier</button></div>
-<a class="whatsapp" href="https://wa.me/221777509211" target="_blank">💬</a>
-<div class="drawer" id="cartDrawer"><span class="close" onclick="closeAll()">✕</span><h2>🧺 Mon Panier</h2><div id="cartItems"></div>
-<h3 style="margin-top:18px">📝 Formulaire de Commande</h3><p style="background:#fff3cd;padding:12px;border-radius:10px;font-size:13px">⚠️ <b>Aucun paiement sur le site.</b><br>Laissez vos coordonnées, nous vous appelons pour confirmer.</p>
-<div class="box" style="padding:0;box-shadow:none"><label>Nom complet *</label><input id="f_nom" placeholder="Ex: Kany Soumaré"><label>Numéro de téléphone</label><input id="f_tel" placeholder="Ex: 77 750 92 11"><label>Zone de livraison *</label><select id="f_zone"><option value="">Choisis ta zone</option><option>Dakar</option><option>Diourbel</option><option>Fatick</option><option>Kaffrine</option><option>Kaolack</option><option>Kédougou</option><option>Kolda</option><option>Louga</option><option>Matam</option><option>Saint-Louis</option><option>Sédhiou</option><option>Tambacounda</option><option>Thiès</option><option>Ziguinchor</option><option>Autre Ville du Sénégal</option></select><label>Adresse / Quartier *</label><input id="f_adresse" placeholder="Ex: Malika Montagne"></div>
-<label style="font-size:13px;margin-top:10px"><input type="checkbox" id="f_memo" checked style="width:auto"> Mémoriser mes coordonnées</label>
-<p style="margin:12px 0"><b id="cartTotalText">Total à payer : À confirmer</b></p>
-<button class="btn btnRed" onclick="envoyerCommande()">ENVOYER MA COMMANDE</button><button class="btn btnGrey" style="margin-top:8px" onclick="closeAll()">Continuer mes achats</button></div>
-<div class="drawer" id="patronDrawer"><span class="close" onclick="closeAll()">✕</span>
-<div id="patronLogin"><h2>🔒 Espace Patron</h2><p style="margin:10px 0">Mot de passe patron :</p><input type="password" id="patronPass" placeholder="Mot de passe" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:10px"><button class="btn btnYellow" style="margin-top:12px" onclick="loginPatron()">Entrer</button></div>
-<div id="patronPanel" style="display:none"><h2>👑 Bienvenue Patron</h2><p style="font-size:13px;margin:6px 0">Ajoute ou modifie un produit. Le client le voit tout de suite.</p>
-<div class="patronBox">
-<label>Nom du produit *</label><input id="p_nom" placeholder="Ex: Manette PS4">
-<label>Prix</label><input id="p_prix" placeholder="Prix à confirmer ou 15000">
-<label>Catégorie</label><select id="p_cat"><option>Gaming</option><option>TV Streaming</option><option>Détecteur Faux Billets</option><option>Audio</option><option>Maison Confort</option><option>Sport Nutrition</option><option>Livres</option><option>Populaires</option></select>
-<label>Stock</label><input id="p_stock" placeholder="Ex: En stock - 10 disponibles">
-<label>Description du produit</label><textarea id="p_desc" placeholder="Décris le produit..."></textarea>
-<label>Fiche technique</label><textarea id="p_fiche" placeholder="Taille, poids, garantie, etc."></textarea>
-<label>📸 Photo 1</label><input type="file" accept="image/*" onchange="addPhoto(event,0)">
-<label>📸 Photo 2</label><input type="file" accept="image/*" onchange="addPhoto(event,1)">
-<label>📸 Photo 3</label><input type="file" accept="image/*" onchange="addPhoto(event,2)">
-<div class="gallery" id="previewPhotos"></div>
+<p id="firebaseErreur" style="color:red;margin-top:10px"></p>
+
+<h2 style="margin-top:20px">📦 Commandes - depuis le site</h2>
+<table><tr><th>Date / Client</th><th>Produits</th><th>Total</th><th>Statut</th><th></th></tr><tbody id="liste"></tbody></table>
+
+<h2 style="margin-top:20px">🛍️ Produits - sur le site <span id="nbProd"></span></h2>
+<div id="listeProduits" style="background:#fff;border-radius:12px;padding:10px 14px;margin-top:10px">Chargement...</div>
+
+<br><button onclick="location.href='index.html'">← Voir le site client</button>
 </div>
-<button class="btn btnRed" id="publishBtn" onclick="publierProduit()">PUBLIER LE PRODUIT ✅</button>
-<button class="btn btnGrey" style="margin-top:8px;display:none" id="cancelEditBtn" onclick="annulerModif()">Annuler la modification</button>
-<h3 style="margin-top:18px">Mes produits - Modifier ou Supprimer</h3><div id="patronList"></div>
-<button class="btn btnGrey" style="margin-top:10px" onclick="closeAll()">Fermer</button></div></div>
-<div class="drawer" id="detailDrawer"><span class="close" onclick="closeAll()">✕</span><div id="detailContent"></div></div>
+
 <script>
-const firebaseConfig = { apiKey: "AIzaSyDayFx0HeCfIShDEhXsfz7kAYacihGQHlo", authDomain: "egk-business.firebaseapp.com", projectId: "egk-business", storageBucket: "egk-business.firebasestorage.app", messagingSenderId: "953387591102", appId: "1:953387591102:web:bb1cf8b94f87070e6a45ef", measurementId: "G-86SCCXT3HL" };
+const firebaseConfig = {
+  apiKey: "AIzaSyDayFx0HeCfIShDEhXsfz7kAYacihGQHlo",
+  authDomain: "egk-business.firebaseapp.com",
+  projectId: "egk-business",
+  storageBucket: "egk-business.firebasestorage.app",
+  messagingSenderId: "953387591102",
+  appId: "1:953387591102:web:bb1cf8b94f87070e6a45ef",
+  measurementId: "G-86SCCXT3HL"
+};
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-db.collection('produits').onSnapshot(snap=>{
- if(snap.empty) return;
-  let fb = snap.docs.map(d=>({id:d.id, ...d.data()}));
-  fb.forEach(f=>{
-    let i = produits.findIndex(p=>String(p.id)===String(f.id));
-    if(i>=0) produits[i]=f; else produits.unshift(f);
+function verifier(){
+  let m = document.getElementById('mdp').value;
+  if(m === 'EGK2026'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('contenu').style.display='block';
+    afficher();
+    afficherProduits();
+  } else {
+    document.getElementById('erreur').innerText = '❌ Mot de passe incorrect';
+  }
+}
+function prixEnNombre(txt){
+  if(!txt) return 0;
+  let n = parseInt(String(txt).replace(/[^0-9]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+let allOrders = [];
+function afficher(){
+  // On n'utilise pas orderBy, parce que si une commande n'a pas createdAt, orderBy fait planter tout le dashboard
+  db.collection('orders').onSnapshot(snap=>{
+    allOrders = [];
+    snap.forEach(doc=>{ let d = doc.data(); allOrders.push({id: doc.id, ...d}); });
+    // On trie nous-mêmes, sans faire planter si createdAt manque
+    allOrders.sort((a,b)=> (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0) - (a && a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0));
+    let cmds = allOrders;
+    document.getElementById('nbCmd').innerText = cmds.length;
+    document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
+    document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
+    let totalCA = 0;
+    cmds.forEach(c=>{ totalCA += prixEnNombre(c.total); });
+    document.getElementById('ca').innerText = totalCA > 0 ? totalCA.toLocaleString('fr-FR') + ' FCFA' : '0 FCFA';
+    document.getElementById('liste').innerHTML = cmds.map((c)=>'<tr><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+c.statut+'</td><td><button onclick="valider(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>').join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande pour le moment</td></tr>';
+    document.getElementById('firebaseErreur').innerText = '';
+  }, err=>{
+    document.getElementById('firebaseErreur').innerText = '❌ Erreur Firebase : ' + err.message + ' - Vérifie les Règles dans Firestore.';
   });
-  saveLocal(); render(); renderPatronList();
-});
-function saveLocal(){ localStorage.setItem('egk_produits_v2', JSON.stringify(produits)); }
-const CATS=["Tout","Gaming","TV Streaming","Détecteur Faux Billets","Audio","Maison Confort","Sport Nutrition","Livres","Populaires"];
-let cat="Tout", photosTemp=["","",""], editId=null;
-let produits=[
-{id:1,nom:"Manette PS4 DualShock 4",cat:"Gaming",prix:"Prix à confirmer",stock:"En stock",desc:"Manette originale, très confortable.",fiche:"Sans fil | Batterie longue durée | PS4 / PC",img:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600",photos:["https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600","https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=600","https://images.unsplash.com/photo-1600861194942-f883de0dfe96?w=600"]},
-{id:2,nom:"Manette USB Double Shock",cat:"Gaming",prix:"Prix à confirmer",stock:"En stock",desc:"Manette USB pour PC.",fiche:"USB | Câble long | PC",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=600",photos:["https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=600"]},
-{id:3,nom:"Créatine Monohydrate - 500g",cat:"Sport Nutrition",prix:"Prix à confirmer",stock:"En stock - 60 doses",desc:"Pour la force et la musculation.",fiche:"500g | 60 doses | 100% pure",img:"https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=600",photos:["https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=600"]},
-{id:4,nom:"Whey Protein",cat:"Sport Nutrition",prix:"Prix à confirmer",stock:"En stock",desc:"Protéine pour récupérer après le sport.",fiche:"Haute protéine | Goût chocolat",img:"https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=600",photos:["https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?w=600"]},
-{id:5,nom:"Détecteur Faux Billets",cat:"Détecteur Faux Billets",prix:"Prix à confirmer",stock:"En stock",desc:"Vérifie tes billets en 1 seconde.",fiche:"UV + Lumière | Pile incluse",img:"https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=600",photos:["https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=600"]},
-{id:6,nom:"Livres Business / Finance - Lots 1,2,3,4",cat:"Livres",prix:"Prix à confirmer",stock:"En stock - 40 disponibles",desc:"Apprends le business et la finance.",fiche:"Lot complet | Neuf",img:"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600",photos:["https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600"]},
-{id:7,nom:"Micro SX12 Wireless",cat:"Audio",prix:"Prix à confirmer",stock:"En stock",desc:"Micro sans fil pour chanter, TikTok.",fiche:"Sans fil | Batterie | Portée 20m",img:"https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600",photos:["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=600"]},
-{id:8,nom:"Mini Ventilateur Portable",cat:"Maison Confort",prix:"Prix à confirmer",stock:"En stock",desc:"Petit, frais, rechargeable.",fiche:"USB rechargeable | 3 vitesses",img:"https://images.unsplash.com/photo-1565151443833-29bf49a7a5c7?w=600",photos:["https://images.unsplash.com/photo-1565151443833-29bf49a7a5c7?w=600"]}
-];
-let saved=localStorage.getItem('egk_produits_v2'); if(saved){try{produits=JSON.parse(saved)}catch(e){}}
-let panier=JSON.parse(localStorage.getItem('egk_panier')||"[]");
-let promos=["🔥 MEGA KHEWEUL - Jusqu'à -40% sur Gaming","🎁 PROMO SPÉCIALE - Détecteur Faux Billets en promo","✨ NOUVEAUTÉ - Créatine + Whey disponibles","🚚 SUPER PROMO EGK - Livraison partout au Sénégal"];
-let pi=0; setInterval(()=>{pi=(pi+1)%promos.length; document.getElementById('promoText').textContent=promos[pi]},3000);
-function save(){ saveLocal(); localStorage.setItem('egk_panier',JSON.stringify(panier)) }
-function calcTotal(){let t=0,ok=false; panier.forEach(id=>{let p=produits.find(x=>String(x.id)===String(id)); let n=p?parseInt(String(p.prix).replace(/[^0-9]/g,'')):0; if(n>0){t+=n; ok=true;}}); return ok? t.toLocaleString('fr-FR')+' FCFA' : 'À confirmer';}
-function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
-function setCat(c){cat=c; renderCats(); render()}
-function render(){
-let q=(document.getElementById('searchInput').value||"").toLowerCase();
-let list=produits.filter(p=>(cat==="Tout"||p.cat===cat||(cat==="Populaires"))&&p.nom.toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${(p.photos&&p.photos[0])||p.img||'https://via.placeholder.com/400'}" onclick="openDetail('${p.id}')"><div class="in"><span class="badge">PROMO</span><br><b>${p.nom}</b><div class="price">${p.prix}</div><div class="stock">✅ ${p.stock||'En stock'}</div><button onclick="openDetail('${p.id}')" class="detail">Voir détails - 3 photos</button><button onclick="addPanier('${p.id}')">Ajouter au panier</button></div></div>`).join('')||"<p>Aucun produit.</p>";
-updateCart();
+  window.valider = function(id){ db.collection('orders').doc(id).update({statut:'Livrée'}); }
+  window.supprimerCommande = function(id){ if(confirm('Supprimer cette commande dans Firebase ?')){ db.collection('orders').doc(id).delete(); } }
 }
-function openDetail(id){
-let p=produits.find(x=>String(x.id)===String(id)); if(!p)return;
-let imgs=(p.photos&&p.photos.length?p.photos:[p.img]).filter(Boolean);
-document.getElementById('detailContent').innerHTML=`<h2>${p.nom}</h2><p style="font-size:12px;color:#666">Glisse pour voir les 3 photos 👉</p><div class="gallery">${imgs.map(i=>`<img src="${i}" style="width:100%;height:220px">`).join('')}</div><div class="price" style="font-size:18px">${p.prix}</div><div class="stock">✅ ${p.stock||''}</div><h3 style="margin-top:12px">Description</h3><p>${p.desc||''}</p><h3>Fiche technique</h3><p>${p.fiche||''}</p><button class="btn btnRed" onclick="addPanier('${p.id}');closeAll();showCart()">AJOUTER AU PANIER</button><button class="btn btnDark" style="margin-top:8px" onclick="closeAll()">Fermer</button>`;
-document.getElementById('detailDrawer').classList.add('open');
+function afficherProduits(){
+  db.collection('produits').onSnapshot(snap=>{
+    let prods = [];
+    snap.forEach(doc=>{ prods.push({id:doc.id, ...doc.data()}); });
+    document.getElementById('nbProd').innerText = '(' + prods.length + ')';
+    document.getElementById('listeProduits').innerHTML = prods.length ? prods.map(p=>'<div class="prod"><img src="'+((p.photos&&p.photos[0])||p.img||'')+'"><div style="flex:1"><b>'+(p.nom||'')+'</b><br>'+(p.cat||'')+' - '+(p.prix||'')+' - '+(p.stock||'')+'</div><button onclick="supprimerProduitDashboard(\''+p.id+'\')">🗑️ Supprimer</button></div>').join('') : 'Aucun produit dans Firebase';
+  });
+  window.supprimerProduitDashboard = function(id){ if(confirm('Supprimer ce produit du site aussi ?')){ db.collection('produits').doc(id).delete(); } }
 }
-function addPanier(id){panier.push(id); save(); render(); alert('Produit ajouté au panier ✅ Tu peux ajouter d’autres produits.')}
-function updateCart(){document.getElementById('cartCount').textContent=panier.length; document.getElementById('cartCount2').textContent=panier.length; let tt=calcTotal(); let fx=document.getElementById('fixedCartText'); if(fx) fx.innerHTML='🛒 '+panier.length+' produit(s) - Total: '+tt; let ct=document.getElementById('cartTotalText'); if(ct) ct.textContent='Total à payer : '+tt;}
-function showCart(){
-let items=panier.map(id=>produits.find(p=>String(p.id)===String(id))).filter(Boolean);
-document.getElementById('cartItems').innerHTML=items.length?items.map((p,i)=>`<div style="display:flex;gap:10px;margin:10px 0"><img src="${(p.photos&&p.photos[0])||p.img}" style="width:70px;height:70px;object-fit:cover;border-radius:8px"><div><b>${p.nom}</b><br>${p.prix}<br><button onclick="removePanier(${i})">Retirer</button></div></div>`).join(''):"<p>Panier vide</p>";
-updateCart();
-let m=localStorage.getItem('egk_client'); if(m){let c=JSON.parse(m); document.getElementById('f_nom').value=c.nom||''; document.getElementById('f_tel').value=c.tel||''; document.getElementById('f_adresse').value=c.adresse||'';}
-document.getElementById('cartDrawer').classList.add('open');
-}
-function removePanier(i){panier.splice(i,1); save(); showCart(); render()}
-function envoyerCommande(){
-let nom=document.getElementById('f_nom').value, tel=document.getElementById('f_tel').value, zone=document.getElementById('f_zone').value, adr=document.getElementById('f_adresse').value;
-if(!nom||!tel||!zone||!adr){alert('Remplis : Nom, Téléphone, Zone, Adresse'); return}
-if(panier.length===0){alert('Ton panier est vide, ajoute un produit d’abord'); return}
-if(document.getElementById('f_memo').checked){localStorage.setItem('egk_client',JSON.stringify({nom,tel,adresse:adr}))}
-let total=0, hasPrice=false;
-let detailList = panier.map(id=>{
-  let p=produits.find(x=>String(x.id)===String(id));
-  let prixNum = p ? parseInt(String(p.prix).replace(/[^0-9]/g,'')) : 0;
-  if(prixNum>0){ total+=prixNum; hasPrice=true; }
-  return (p?p.nom:'Produit') + ' - ' + (p?p.prix:'');
-}).join(', ');
-let totalText = hasPrice ? total.toLocaleString('fr-FR') + ' FCFA' : 'À confirmer';
-let liste = detailList;
-let msg=`Bonjour EGK BUSINESS, nouvelle commande:%0A- Produits: ${liste}%0A- Nombre d'articles: ${panier.length}%0A- Total: ${totalText}%0A- Nom: ${nom}%0A- Tél: ${tel}%0A- Zone: ${zone}%0A- Adresse: ${adr}`;
-db.collection('orders').add({ produits: liste, nombreArticles: panier.length, total: totalText, nom: nom, tel: tel, zone: zone, adresse: adr, precision: "", horaire: "", repere: "", statut: 'Nouvelle', date: new Date().toLocaleString('fr-FR'), createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(e=>console.log('Firebase erreur', e));
-window.open('https://wa.me/221777509211?text='+msg,'_blank');
-alert('Commande envoyée sur WhatsApp au 77 750 92 11. On t’appelle pour confirmer. Merci ! Total: '+totalText);
-panier=[]; save(); render(); closeAll();
-}
-function closeAll(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('open'))}
-function openPatron(){closeAll(); document.getElementById('patronDrawer').classList.add('open'); renderPatronList()}
-function loginPatron(){if(document.getElementById('patronPass').value==="EGK2026"){document.getElementById('patronLogin').style.display='none'; document.getElementById('patronPanel').style.display='block'; renderPatronList()}else alert('Mot de passe incorrect')}
-let clicks=0, timer=null;
-document.getElementById('logoImg').addEventListener('click',()=>{clicks++; clearTimeout(timer); timer=setTimeout(()=>{if(clicks>=3){openPatron()} clicks=0},600)});
-function addPhoto(e,idx){let r=new FileReader(); r.onload=()=>{photosTemp[idx]=r.result; document.getElementById('previewPhotos').innerHTML=photosTemp.filter(Boolean).map(p=>`<img src="${p}" class="thumb">`).join('')}; r.readAsDataURL(e.target.files[0])}
-function publierProduit(){
-let nom=document.getElementById('p_nom').value; if(!nom){alert('Mets le nom du produit'); return}
-let catChoisie=document.getElementById('p_cat').value;
-let data={nom,cat:catChoisie,prix:document.getElementById('p_prix').value||"Prix à confirmer",stock:document.getElementById('p_stock').value||"En stock",desc:document.getElementById('p_desc').value,fiche:document.getElementById('p_fiche').value,photos:photosTemp.filter(Boolean)};
-if(editId){
-  db.collection('produits').doc(String(editId)).set({...data, img:data.photos[0]||""}).then(()=>{alert('Produit modifié ✅ Les autres produits sont intacts.'); annulerModif(); setCat(catChoisie);});
-} else {
-  db.collection('produits').add({...data, img:data.photos[0]||""}).then(()=>{alert('Nouveau produit ajouté à côté des autres ✅ Il est dans la catégorie : '+catChoisie); annulerModif(); setCat(catChoisie); closeAll();});
-}
-}
-function clearForm(){['p_nom','p_prix','p_stock','p_desc','p_fiche'].forEach(id=>document.getElementById(id).value=''); photosTemp=["","",""]; document.getElementById('previewPhotos').innerHTML=''}
-function annulerModif(){editId=null; clearForm(); document.getElementById('publishBtn').textContent='PUBLIER LE PRODUIT ✅'; document.getElementById('cancelEditBtn').style.display='none'}
-function modifierProduit(id){
-let p=produits.find(x=>String(x.id)===String(id)); if(!p)return; editId=id;
-document.getElementById('p_nom').value=p.nom; document.getElementById('p_prix').value=p.prix; document.getElementById('p_cat').value=p.cat; document.getElementById('p_stock').value=p.stock||''; document.getElementById('p_desc').value=p.desc||''; document.getElementById('p_fiche').value=p.fiche||'';
-photosTemp=[...(p.photos||[]), "",""].slice(0,3); document.getElementById('previewPhotos').innerHTML=photosTemp.filter(Boolean).map(x=>`<img src="${x}" class="thumb">`).join('');
-document.getElementById('publishBtn').textContent='ENREGISTRER LES MODIFICATIONS ✅'; document.getElementById('cancelEditBtn').style.display='block';
-window.scrollTo(0,0); alert('Tu modifies SEULEMENT : '+p.nom+'. Les autres ne seront pas touchés.');
-}
-function renderPatronList(){document.getElementById('patronList').innerHTML=produits.slice(0,50).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee"><span style="flex:1">${p.nom} - [${p.cat}]</span><button onclick="modifierProduit('${p.id}')" style="background:#f5a800;border:0;padding:7px 10px;border-radius:8px;margin-right:6px">Modifier</button><button onclick="supprimerProduit('${p.id}')" style="background:#eee;border:0;padding:7px 10px;border-radius:8px">Supprimer</button></div>`).join('')}
-function supprimerProduit(id){if(confirm('Supprimer ce produit ?')){produits=produits.filter(p=>String(p.id)!==String(id)); save(); render(); renderPatronList()}}
-renderCats(); render();
-</script>
-</body></html>
+</script></body></html>
