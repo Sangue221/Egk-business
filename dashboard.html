@@ -1,19 +1,44 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EGK - Dashboard</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f2f2f2;padding:16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}} .box{background:#fff;padding:18px;border-radius:12px;text-align:center} .box b{font-size:26px;color:#e60000} table{width:100%;background:#fff;border-radius:12px;margin-top:14px;border-collapse:collapse} td,th{padding:10px;border-bottom:1px solid #eee;font-size:13px} button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer} #lock{max-width:400px;margin:80px auto;background:#fff;padding:24px;border-radius:14px;text-align:center} #lock input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px} #lock button{background:#e60000;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:900;cursor:pointer} .prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee} .prod img{width:60px;height:60px;object-fit:cover;border-radius:8px} .badgeVert{background:#16a34a;color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px} .badgeRouge{background:#e11d2e;color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px}</style>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGK - Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.box{background:#fff;padding:18px;border-radius:12px;text-align:center}
+.box b{font-size:26px;color:#e60000}
+table{width:100%;background:#fff;border-radius:12px;margin-top:14px;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #eee;font-size:13px}
+button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+#lock{max-width:400px;margin:80px auto;background:#fff;padding:24px;border-radius:14px;text-align:center}
+#lock input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px}
+#lock button{background:#e60000;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:900;cursor:pointer}
+.prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.prod img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.badgeVert{background:#16a34a;color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px}
+.badgeRouge{background:#e11d2e;color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px}
+</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-</head><body>
+</head>
+<body>
 
 <div id="lock">
-<h1>🔒 EGK - Dashboard Privé</h1><p>Propriétaire seulement</p>
+<h1>🔒 EGK - Dashboard Privé</h1>
+<p>Propriétaire seulement</p>
 <input type="password" id="mdp" placeholder="Mot de passe">
 <button onclick="verifier()">ENTRER</button>
 <p id="erreur" style="color:red;margin-top:8px"></p>
 </div>
 
 <div id="contenu" style="display:none">
-<h1>⭐ EGK BUSINESS - Dashboard</h1><p>Malika Montagne | 77 750 92 11</p><br>
+<h1>⭐ EGK BUSINESS - Dashboard</h1>
+<p>Malika Montagne | 77 750 92 11</p>
+<br>
 <div class="grid">
 <div class="box"><p>💰 Chiffre d'affaires (Livrées seulement)</p><b id="ca">0 FCFA</b></div>
 <div class="box"><p>📦 Commandes</p><b id="nbCmd">0</b></div>
@@ -21,24 +46,134 @@
 <div class="box"><p>✅ Livrées</p><b id="livrees">0</b></div>
 </div>
 <p id="firebaseErreur" style="color:red;margin-top:10px"></p>
+
 <h2 style="margin-top:20px">📦 Commandes</h2>
-<table><tr><th>Date / Client</th><th>Produits</th><th>Total</th><th>Statut</th><th></th></tr><tbody id="liste"></tbody></table>
+<table>
+<tr><th>Date / Client</th><th>Produits</th><th>Total</th><th>Statut</th><th></th></tr>
+<tbody id="liste"></tbody>
+</table>
+
 <h2 style="margin-top:20px">🛍️ Produits <span id="nbProd"></span></h2>
 <div id="listeProduits" style="background:#fff;border-radius:12px;padding:10px 14px;margin-top:10px">Chargement...</div>
-<br><button onclick="location.href='index.html'">← Voir le site client</button>
+<br>
+<button onclick="location.href='index.html'">← Voir le site client</button>
 </div>
 
 <script>
-const firebaseConfig = { apiKey: "AIzaSyDayFx0HeCfIShDEhXsfz7kAYacihGQHlo", authDomain: "egk-business.firebaseapp.com", projectId: "egk-business", storageBucket: "egk-business.firebasestorage.app", messagingSenderId: "953387591102", appId: "1:953387591102:web:bb1cf8b94f87070e6a45ef", measurementId: "G-86SCCXT3HL" };
+const firebaseConfig = {
+  apiKey: "AIzaSyDayFx0HeCfIShDEhXsfz7kAYacihGQHlo",
+  authDomain: "egk-business.firebaseapp.com",
+  projectId: "egk-business",
+  storageBucket: "egk-business.firebasestorage.app",
+  messagingSenderId: "953387591102",
+  appId: "1:953387591102:web:bb1cf8b94f87070e6a45ef",
+  measurementId: "G-86SCCXT3HL"
+};
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-function verifier(){ let m=document.getElementById('mdp').value; if(m==='EGK2026'){ document.getElementById('lock').style.display='none'; document.getElementById('contenu').style.display='block'; afficher(); afficherProduits(); } else { document.getElementById('erreur').innerText='❌ Mot de passe incorrect'; } }
-function prixEnNombre(txt){ if(txt===null||txt===undefined) return 0; if(typeof txt==='number') return txt; let n=parseInt(String(txt).replace(/[^0-9]/g,'')); return isNaN(n)?0:n; }
-let allOrders=[];
-function rendreListe(){ let cmds=allOrders; document.getElementById('nbCmd').innerText=cmds.length; document.getElementById('attente').innerText=cmds.filter(c=>c.statut==='Nouvelle').length; document.getElementById('livrees').innerText=cmds.filter(c=>c.statut==='Livrée').length; let totalCA=0; cmds.forEach(c=>{ if(c.statut==='Livrée'){ totalCA+=prixEnNombre(c.total); } }); document.getElementById('ca').innerText=totalCA.toLocaleString('fr-FR')+' FCFA'; document.getElementById('liste').innerHTML=cmds.map(c=>{ let estLivree=c.statut==='Livrée'; let badge=estLivree?'<span class="badgeVert">✅ Livrée</span>':'<span class="badgeRouge">⏳ Nouvelle</span>'; let ligneStyle=estLivree?'background:#f0fdf4':'background:#fef2f2'; return '<tr style="'+ligneStyle+'"><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+badge+'</td><td><button onclick="validerCommande(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>'; }).join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande</td></tr>'; }
-function afficher(){ db.collection('orders').onSnapshot(snap=>{ allOrders=[]; snap.forEach(doc=>{ let d=doc.data(); allOrders.push({id:doc.id, ...d}); }); allOrders.sort((a,b)=>(b.createdAt&&b.createdAt.seconds?b.createdAt.seconds:0)-(a.createdAt&&a.createdAt.seconds?a.createdAt.seconds:0)); rendreListe(); document.getElementById('firebaseErreur').innerText=''; }, err=>{ document.getElementById('firebaseErreur').innerText='❌ Erreur Firebase : '+err.message; }); }
-function validerCommande(id){ db.collection('orders').doc(id).update({statut:'Livrée'}).then(()=>{ alert('Commande Livrée ✅ Elle devient verte et le CA monte.'); }).catch(e=>{ alert('Impossible de valider : '+e.message); }); }
-function supprimerCommande(id){ if(confirm('Supprimer cette commande ?')){ db.collection('orders').doc(id).delete().then(()=>{ alert('Commande supprimée ✅'); }).catch(e=>{ alert('Impossible de supprimer : '+e.message); }); } }
-function afficherProduits(){ db.collection('produits').onSnapshot(snap=>{ let prods=[]; snap.forEach(doc=>{ prods.push({id:doc.id, ...doc.data()}); }); document.getElementById('nbProd').innerText='('+prods.length+')'; document.getElementById('listeProduits').innerHTML=prods.length?prods.map(p=>'<div class="prod"><img src="'+((p.photos&&p.photos[0])||p.img||'')+'"><div style="flex:1"><b>'+(p.nom||'')+'</b><br>'+(p.cat||'')+' - '+(p.prix||'')+' - '+(p.stock||'')+'</div><button onclick="supprimerProduitDashboard(\''+p.id+'\')">🗑️ Supprimer</button></div>').join(''):'Aucun produit'; }, err=>{ document.getElementById('listeProduits').innerText='Erreur produits : '+err.message; }); }
-function supprimerProduitDashboard(id){ if(confirm('Supprimer ce produit du site ?')){ db.collection('produits').doc(id).delete().then(()=>{ alert('Produit supprimé ✅'); }).catch(e=>{ alert('Impossible de supprimer le produit : '+e.message); }); } }
-</script></body></html>
+
+function verifier(){
+  let m = document.getElementById('mdp').value;
+  if(m === 'EGK2026'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('contenu').style.display='block';
+    afficher();
+    afficherProduits();
+  } else {
+    document.getElementById('erreur').innerText = '❌ Mot de passe incorrect';
+  }
+}
+
+function prixEnNombre(txt){
+  if(txt===null || txt===undefined) return 0;
+  if(typeof txt === 'number') return txt;
+  let n = parseInt(String(txt).replace(/[^0-9]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+
+let allOrders = [];
+
+function rendreListe(){
+  let cmds = allOrders;
+  document.getElementById('nbCmd').innerText = cmds.length;
+  document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
+  document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
+  let totalCA = 0;
+  cmds.forEach(c=>{
+    if(c.statut==='Livrée'){
+      totalCA += prixEnNombre(c.total);
+    }
+  });
+  document.getElementById('ca').innerText = totalCA.toLocaleString('fr-FR') + ' FCFA';
+  document.getElementById('liste').innerHTML = cmds.map((c)=>{
+    let estLivree = c.statut === 'Livrée';
+    let badge = estLivree ? '<span class="badgeVert">✅ Livrée</span>' : '<span class="badgeRouge">⏳ Nouvelle</span>';
+    let ligneStyle = estLivree ? 'background:#f0fdf4' : 'background:#fef2f2';
+    return '<tr style="'+ligneStyle+'"><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+badge+'</td><td><button onclick="validerCommande(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>';
+  }).join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande</td></tr>';
+}
+
+function afficher(){
+  db.collection('orders').onSnapshot(snap=>{
+    allOrders = [];
+    snap.forEach(doc=>{
+      let d = doc.data();
+      allOrders.push({id: doc.id, ...d});
+    });
+    allOrders.sort((a,b)=> (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0) - (a && a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0));
+    rendreListe();
+    document.getElementById('firebaseErreur').innerText = '';
+  }, err=>{
+    document.getElementById('firebaseErreur').innerText = '❌ Erreur Firebase : ' + err.message;
+  });
+}
+
+function validerCommande(id){
+  db.collection('orders').doc(id).update({statut:'Livrée'})
+  .then(()=>{
+    alert('Commande Livrée ✅ Elle devient verte et le CA monte.');
+  })
+  .catch(e=>{
+    alert('Impossible de valider : ' + e.message);
+  });
+}
+
+function supprimerCommande(id){
+  if(confirm('Supprimer cette commande ?')){
+    db.collection('orders').doc(id).delete()
+    .then(()=>{
+      alert('Commande supprimée ✅');
+    })
+    .catch(e=>{
+      alert('Impossible de supprimer : ' + e.message);
+    });
+  }
+}
+
+function afficherProduits(){
+  db.collection('produits').onSnapshot(snap=>{
+    let prods = [];
+    snap.forEach(doc=>{
+      prods.push({id:doc.id, ...doc.data()});
+    });
+    document.getElementById('nbProd').innerText = '(' + prods.length + ')';
+    document.getElementById('listeProduits').innerHTML = prods.length ? prods.map(p=>'<div class="prod"><img src="'+((p.photos&&p.photos[0])||p.img||'')+'"><div style="flex:1"><b>'+(p.nom||'')+'</b><br>'+(p.cat||'')+' - '+(p.prix||'')+' - '+(p.stock||'')+'</div><button onclick="supprimerProduitDashboard(\''+p.id+'\')">🗑️ Supprimer</button></div>').join('') : 'Aucun produit';
+  }, err=>{
+    document.getElementById('listeProduits').innerText = 'Erreur produits : ' + err.message;
+  });
+}
+
+function supprimerProduitDashboard(id){
+  if(confirm('Supprimer ce produit du site ?')){
+    db.collection('produits').doc(id).delete()
+    .then(()=>{
+      alert('Produit supprimé ✅');
+    })
+    .catch(e=>{
+      alert('Impossible de supprimer le produit : ' + e.message);
+    });
+  }
+}
+</script>
+</body>
+</html>
