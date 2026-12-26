@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EGK - Dashboard</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f2f2f2;padding:16px}h1{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}} .box{background:#fff;padding:18px;border-radius:12px;text-align:center} .box b{font-size:26px;color:#e60000} table{width:100%;background:#fff;border-radius:12px;margin-top:14px;border-collapse:collapse} td,th{padding:10px;border-bottom:1px solid #eee;font-size:13px} button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer} #lock{max-width:400px;margin:80px auto;background:#fff;padding:24px;border-radius:14px;text-align:center} #lock input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px} #lock button{background:#e60000;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:900;cursor:pointer} .prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee} .prod img{width:60px;height:60px;object-fit:cover;border-radius:8px}</style>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f2f2f2;padding:16px}h1{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}} .box{background:#fff;padding:18px;border-radius:12px;text-align:center} .box b{font-size:26px;color:#e60000} table{width:100%;background:#fff;border-radius:12px;margin-top:14px;border-collapse:collapse} td,th{padding:10px;border-bottom:1px solid #eee;font-size:13px} button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer} #lock{max-width:400px;margin:80px auto;background:#fff;padding:24px;border-radius:14px;text-align:center} #lock input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px} #lock button{background:#e60000;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:900;cursor:pointer} .prod{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee} .prod img{width:60px;height:60px;object-fit:cover;border-radius:8px} .badgeVert{background:#16a34a;color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px} .badgeRouge{background:#e11d2e;color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;font-size:12px}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
@@ -16,7 +16,7 @@
   <img src="logo.jpg.jpeg" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37">
 <h1>⭐ EGK BUSINESS - Dashboard</h1><p>Malika Montagne | 77 750 92 11 - Toi seul, le propriétaire</p><br>
 <div class="grid">
-<div class="box"><p>💰 Chiffre d'affaires</p><b id="ca">0 F</b></div>
+<div class="box"><p>💰 Chiffre d'affaires (Livrées seulement)</p><b id="ca">0 FCFA</b></div>
 <div class="box"><p>📦 Commandes</p><b id="nbCmd">0</b></div>
 <div class="box"><p>⏳ En attente</p><b id="attente">0</b></div>
 <div class="box"><p>✅ Livrées</p><b id="livrees">0</b></div>
@@ -62,46 +62,45 @@ function prixEnNombre(txt){
   return isNaN(n) ? 0 : n;
 }
 let allOrders = [];
+function rendreListe(){
+  let cmds = allOrders;
+  document.getElementById('nbCmd').innerText = cmds.length;
+  document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
+  document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
+  // CHIFFRE D'AFFAIRES : SEULEMENT LES LIVRÉES (VERTES) COMPTENT. En attente ne compte pas.
+  let totalCA = 0;
+  cmds.forEach(c=>{ if(c.statut==='Livrée'){ totalCA += prixEnNombre(c.total); } });
+  document.getElementById('ca').innerText = totalCA.toLocaleString('fr-FR') + ' FCFA';
+  document.getElementById('liste').innerHTML = cmds.map((c)=>{
+    let estLivree = c.statut === 'Livrée';
+    let badge = estLivree ? '<span class="badgeVert">✅ Livrée</span>' : '<span class="badgeRouge">⏳ Nouvelle</span>';
+    let ligneStyle = estLivree ? 'background:#f0fdf4' : 'background:#fef2f2';
+    return '<tr style="'+ligneStyle+'"><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+badge+'</td><td><button onclick="valider(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>';
+  }).join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande pour le moment</td></tr>';
+}
 function afficher(){
   db.collection('orders').onSnapshot(snap=>{
     allOrders = [];
     snap.forEach(doc=>{ let d = doc.data(); allOrders.push({id: doc.id, ...d}); });
     allOrders.sort((a,b)=> (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0) - (a && a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0));
-    let cmds = allOrders;
-    document.getElementById('nbCmd').innerText = cmds.length;
-    document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
-    document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
-    let totalCA = 0;
-    cmds.forEach(c=>{ totalCA += prixEnNombre(c.total); });
-    document.getElementById('ca').innerText = totalCA > 0 ? totalCA.toLocaleString('fr-FR') + ' FCFA' : '0 FCFA';
-    document.getElementById('liste').innerHTML = cmds.map((c)=>'<tr><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+c.statut+'</td><td><button onclick="valider(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>').join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande pour le moment</td></tr>';
+    rendreListe();
     document.getElementById('firebaseErreur').innerText = '';
   }, err=>{
     document.getElementById('firebaseErreur').innerText = '❌ Erreur Firebase : ' + err.message + ' - Vérifie les Règles dans Firestore.';
   });
 }
-// CORRECTION SUPPRESSION : avant, delete() ne disait rien si ça bloquait. Maintenant il dit si ça a marché ou pourquoi ça a bloqué.
 window.valider = function(id){
   db.collection('orders').doc(id).update({statut:'Livrée'})
-  .then(()=>{ alert('Commande marquée Livrée ✅'); })
-  .catch(e=>{ alert('Impossible de valider : ' + e.message + ' - Vérifie les Règles Firebase'); });
+  .then(()=>{ alert('Commande marquée Livrée ✅ Elle devient verte et le CA monte tout seul.'); })
+  .catch(e=>{ alert('Impossible de valider : ' + e.message); });
 }
 window.supprimerCommande = function(id){
   if(confirm('Supprimer cette commande dans Firebase ?')){
-    // On enlève tout de suite de l'écran, pour ne pas avoir besoin de rafraîchir
     allOrders = allOrders.filter(c=>String(c.id)!==String(id));
-    // On rafraîchit l'affichage tout de suite
-    let cmds = allOrders;
-    document.getElementById('nbCmd').innerText = cmds.length;
-    document.getElementById('attente').innerText = cmds.filter(c=>c.statut==='Nouvelle').length;
-    document.getElementById('livrees').innerText = cmds.filter(c=>c.statut==='Livrée').length;
-    let totalCA = 0; cmds.forEach(c=>{ totalCA += prixEnNombre(c.total); });
-    document.getElementById('ca').innerText = totalCA > 0 ? totalCA.toLocaleString('fr-FR') + ' FCFA' : '0 FCFA';
-    document.getElementById('liste').innerHTML = cmds.map((c)=>'<tr><td>'+(c.date||'')+'<br><b>'+(c.nom||'')+'</b><br>'+(c.tel||'')+'<br>'+(c.zone||'')+' - '+(c.adresse||'')+'</td><td>'+(c.produits||'')+'</td><td><b>'+(c.total||'À confirmer')+'</b></td><td>'+c.statut+'</td><td><button onclick="valider(\''+c.id+'\')">✅ Livrée</button> <button style="background:#e11d2e;margin-top:6px" onclick="supprimerCommande(\''+c.id+'\')">🗑️ Supprimer</button></td></tr>').join('') || '<tr><td colspan=5 style="text-align:center">Aucune commande pour le moment</td></tr>';
-
+    rendreListe();
     db.collection('orders').doc(id).delete()
     .then(()=>{ alert('Commande supprimée ✅'); })
-    .catch(e=>{ alert('Impossible de supprimer : ' + e.message + ' - Va dans Firebase > Firestore > Règles et mets allow read, write: if true, puis Publier'); });
+    .catch(e=>{ alert('Impossible de supprimer : ' + e.message); });
   }
 }
 function afficherProduits(){
@@ -118,7 +117,7 @@ window.supprimerProduitDashboard = function(id){
   if(confirm('Supprimer ce produit du site aussi ?')){
     db.collection('produits').doc(id).delete()
     .then(()=>{ alert('Produit supprimé ✅'); })
-    .catch(e=>{ alert('Impossible de supprimer le produit : ' + e.message + ' - Vérifie les Règles Firebase'); });
+    .catch(e=>{ alert('Impossible de supprimer le produit : ' + e.message); });
   }
 }
 </script></body></html>
