@@ -36,6 +36,7 @@ button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:8px;c
 <div id="contenu" style="display:none">
 <h1>⭐ EGK BUSINESS - Dashboard</h1>
 <p>Malika Montagne | 77 750 92 11</p>
+<p id="message" style="background:#fff;padding:10px;border-radius:8px;margin-top:10px;font-weight:800">Prêt</p>
 <br>
 <div class="grid">
 <div class="box"><p>💰 Chiffre d'affaires (Livrées seulement)</p><b id="ca">0 FCFA</b></div>
@@ -66,6 +67,9 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+function dire(msg){
+  document.getElementById('message').innerText = msg;
+}
 function verifier(){
   let m = document.getElementById('mdp').value;
   if(m === 'EGK2026'){
@@ -106,10 +110,7 @@ function rendreListe(){
 function afficher(){
   db.collection('orders').onSnapshot(snap=>{
     allOrders = [];
-    snap.forEach(doc=>{
-      let d = doc.data();
-      allOrders.push({id: doc.id, ...d});
-    });
+    snap.forEach(doc=>{ let d = doc.data(); allOrders.push({id: doc.id, ...d}); });
     allOrders.sort((a,b)=> (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0) - (a && a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0));
     rendreListe();
     document.getElementById('firebaseErreur').innerText = '';
@@ -118,14 +119,16 @@ function afficher(){
   });
 }
 function validerCommande(id){
+  dire('Validation en cours...');
   db.collection('orders').doc(id).update({statut:'Livrée'})
-  .then(()=>{ alert('Commande Livrée ✅ Elle devient verte et le CA monte.'); })
-  .catch(e=>{ alert('Impossible de valider : ' + e.message); });
+  .then(()=>{ dire('Commande Livrée ✅ Elle est devenue verte et le CA a monté.'); })
+  .catch(e=>{ dire('Impossible de valider : ' + e.message); });
 }
 function supprimerCommande(id){
+  dire('Suppression en cours...');
   db.collection('orders').doc(id).delete()
-  .then(()=>{ alert('Commande supprimée ✅'); })
-  .catch(e=>{ alert('Impossible de supprimer : ' + e.message); });
+  .then(()=>{ dire('Commande supprimée ✅'); })
+  .catch(e=>{ dire('Impossible de supprimer : ' + e.message); });
 }
 function afficherProduits(){
   db.collection('produits').onSnapshot(snap=>{
@@ -138,9 +141,10 @@ function afficherProduits(){
   });
 }
 function supprimerProduitDashboard(id){
+  dire('Suppression du produit en cours...');
   db.collection('produits').doc(id).delete()
-  .then(()=>{ alert('Produit supprimé ✅'); })
-  .catch(e=>{ alert('Impossible de supprimer le produit : ' + e.message); });
+  .then(()=>{ dire('Produit supprimé ✅'); })
+  .catch(e=>{ dire('Impossible de supprimer le produit : ' + e.message); });
 }
 </script>
 </body>
